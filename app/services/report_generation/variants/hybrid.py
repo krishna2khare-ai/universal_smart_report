@@ -19,7 +19,7 @@ from app.services.report_generation.report_view import build_report_view
 VARIANT = "hybrid"
 ACCENT = clinic.ACCENT
 WIDTH = kit.CONTENT_WIDTH
-TOP = vivid.TOP
+BODY_TOP = clinic.BODY_TOP
 
 
 def _painter(view: dict[str, Any]):
@@ -56,6 +56,6 @@ def render(report_payload: dict[str, Any], output_path: str | Path) -> Path:
         VARIANT,
         story,
         {"body": _painter(view)},
-        {"body": TOP},
+        {"body": BODY_TOP},
         bottom=16 * mm,
     )
