@@ -17,7 +17,7 @@ from app.services.smart_report import pipeline
 from scripts import generate_smart_report as cli
 
 BANNER = "DRAFT \N{EM DASH} PENDING CLINICIAN REVIEW"
-VISUAL = ("clinic", "health-picture", "vivid")
+VISUAL = ("clinic", "health-picture", "vivid", "hybrid")
 URL = "https://medlineplus.gov/lab-tests/hemoglobin-test/"
 
 
@@ -71,7 +71,7 @@ def test_generated_variants_are_refused_as_input(tmp_path, variant):
         assert pipeline.is_generated_smart_report(document)
 
 
-@pytest.mark.parametrize("variant", ("clinic", "vivid", "health-picture"))
+@pytest.mark.parametrize("variant", ("clinic", "vivid", "health-picture", "hybrid"))
 def test_structured_sections_render_with_clickable_citations(tmp_path, variant):
     """FR-EXP-01: sections appear when present, empty items are dropped, citations link to the source."""
     path = render_variant(body(test_explanations=[structured("low")]), tmp_path / "s.pdf", variant)
@@ -144,7 +144,7 @@ def test_no_gauge_when_the_data_does_not_support_one(row):
 
 def test_unknown_variant_is_rejected_and_all_expands():
     assert resolve_variants("all") == VARIANT_NAMES
-    assert resolve_variants(None) == ("classic",)
+    assert resolve_variants(None) == ("hybrid",)
     with pytest.raises(ValueError, match="Unknown report variant"):
         resolve_variants("glossy")
 
@@ -213,6 +213,6 @@ def test_cli_variant_flag_reaches_the_pipeline(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "generate_smart_report", fake)
     assert cli.main([str(source), "--variant", "all"]) == 0
     assert cli.main([str(source)]) == 0
-    assert seen == ["all", "classic"]
+    assert seen == ["all", "hybrid"]
     with pytest.raises(SystemExit):
         cli.main([str(source), "--variant", "glossy"])
