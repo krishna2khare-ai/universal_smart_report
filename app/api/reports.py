@@ -62,7 +62,7 @@ async def _save_upload(upload: UploadFile, target: Path) -> None:
         raise ValueError("Uploaded file is empty.")
 
 
-def _download_name(original_filename: str | None, variant: str = "classic") -> str:
+def _download_name(original_filename: str | None, variant: str = "hybrid") -> str:
     stem = Path(original_filename or "").stem or "laboratory_report"
     if variant == "classic":
         return f"{stem}_smart_report_draft.pdf"
@@ -76,7 +76,7 @@ def _download_name(original_filename: str | None, variant: str = "classic") -> s
 async def generate_from_file(
     file: UploadFile = File(...),
     include_test_explanations: bool = Form(True),
-    variant: str = Form("classic"),
+    variant: str = Form("hybrid"),
 ):
     """
     End-to-end file-based report generation through the shared Smart Report
