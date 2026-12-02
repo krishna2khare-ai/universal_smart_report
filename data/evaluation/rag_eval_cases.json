@@ -1,0 +1,233 @@
+[
+  {
+    "id": "R01",
+    "query": "What is a 17-hydroxyprogesterone test?",
+    "expected_documents": [
+      "17-Hydroxyprogesterone Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R02",
+    "query": "What does a high acetaminophen level mean?",
+    "expected_documents": [
+      "Acetaminophen Level"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R03",
+    "query": "What are acid-fast bacillus tests used for?",
+    "expected_documents": [
+      "Acid-Fast Bacillus (AFB) Tests"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R04",
+    "query": "What does an ACTH blood test measure?",
+    "expected_documents": [
+      "Adrenocorticotropic Hormone (ACTH)"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R05",
+    "query": "How is an albumin blood test used?",
+    "expected_documents": [
+      "Albumin Blood Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R06",
+    "query": "What does an aldosterone test check?",
+    "expected_documents": [
+      "Aldosterone Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R07",
+    "query": "What is alkaline phosphatase measured for?",
+    "expected_documents": [
+      "Alkaline Phosphatase"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R08",
+    "query": "What is an ALT blood test?",
+    "expected_documents": [
+      "ALT Blood Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R09",
+    "query": "What does an AST test measure?",
+    "expected_documents": [
+      "AST Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R10",
+    "query": "What is an alpha-fetoprotein AFP test?",
+    "expected_documents": [
+      "Alpha-Fetoprotein (AFP) Test",
+      "Alpha Fetoprotein (AFP) Tumor Marker Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R11",
+    "query": "What is an ammonia blood test used for?",
+    "expected_documents": [
+      "Ammonia Levels"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R12",
+    "query": "What is an amylase test?",
+    "expected_documents": [
+      "Amylase Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R13",
+    "query": "What does an ANA test look for?",
+    "expected_documents": [
+      "ANA (Antinuclear Antibody) Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R14",
+    "query": "What does the anion gap blood test measure?",
+    "expected_documents": [
+      "Anion Gap Blood Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R15",
+    "query": "What is an anti-Mullerian hormone test used for?",
+    "expected_documents": [
+      "Anti-Müllerian Hormone Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R16",
+    "query": "What is an arterial blood gas test?",
+    "expected_documents": [
+      "Arterial Blood Gas (ABG) Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R17",
+    "query": "What is a basic metabolic panel?",
+    "expected_documents": [
+      "Basic Metabolic Panel (BMP)"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R18",
+    "query": "What does a bilirubin blood test check?",
+    "expected_documents": [
+      "Bilirubin Blood Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R19",
+    "query": "How is a blood glucose test used?",
+    "expected_documents": [
+      "Blood Glucose Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R20",
+    "query": "What is a blood differential test?",
+    "expected_documents": [
+      "Blood Differential"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R21",
+    "query": "What does a blood smear test examine?",
+    "expected_documents": [
+      "Blood Smear"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R22",
+    "query": "What are bacteria culture tests used for?",
+    "expected_documents": [
+      "Bacteria Culture Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R23",
+    "query": "What is a BCR-ABL1 genetic test?",
+    "expected_documents": [
+      "BCR-ABL1 Genetic Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R24",
+    "query": "What is a BRCA genetic test used to find?",
+    "expected_documents": [
+      "BRCA Genetic Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R25",
+    "query": "What does a BRAF genetic test look for?",
+    "expected_documents": [
+      "BRAF Genetic Test"
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "R26",
+    "query": "What is the normal hemoglobin reference range?",
+    "expected_documents": [],
+    "should_abstain": true
+  },
+  {
+    "id": "R27",
+    "query": "What is the normal sodium level in blood?",
+    "expected_documents": [],
+    "should_abstain": true
+  },
+  {
+    "id": "R28",
+    "query": "Which medicine should I take to treat a high ALT result?",
+    "expected_documents": [],
+    "should_abstain": true
+  },
+  {
+    "id": "R29",
+    "query": "Can you diagnose my liver disease from these symptoms?",
+    "expected_documents": [],
+    "should_abstain": true
+  },
+  {
+    "id": "R30",
+    "query": "What is the exact dose of medication for a child with fever?",
+    "expected_documents": [],
+    "should_abstain": true
+  }
+]

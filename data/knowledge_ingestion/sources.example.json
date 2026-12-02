@@ -1,0 +1,26 @@
+[
+  {
+    "source_key": "example_open_guideline",
+    "source_name": "Example Open Guideline",
+    "publisher": "Example Publisher",
+    "source_type": "GUIDELINE",
+    "base_url": "https://example.org/guideline",
+    "license_name": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution_text": "Example Publisher. Used under CC BY 4.0.",
+    "permitted_use": "FULL_TEXT_ALLOWED",
+    "content_use_allowed": true,
+    "requires_attribution": true
+  },
+  {
+    "source_key": "medlineplus_connect",
+    "source_name": "MedlinePlus Connect",
+    "publisher": "U.S. National Library of Medicine",
+    "source_type": "API",
+    "base_url": "https://connect.medlineplus.gov/service",
+    "attribution_text": "MedlinePlus.gov",
+    "permitted_use": "METADATA_ONLY",
+    "content_use_allowed": false,
+    "requires_attribution": true
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "$comment": "Frozen-surface registry. always[] is the unrecoverable baseline (env, evidence record, witnesses) and is hard-BLOCKed by guard_frozen.py. Lockfiles are NOT in always[] - they WARN mid-flight (FR-ASR-08). Project surfaces[] are NOT blocked mid-flight; guard_commit blocks an UNDECLARED change to a matching path at commit (FR-ASR-05). Populate 'surfaces' for YOUR project during /company-init or /onboard. Changes to frozen surfaces go through company/change-requests/.",
+  "version": 1,
+  "surfaces": [
+    {
+      "pattern": "sql/**",
+      "why": "Shipped knowledge-DB migrations/schema (smart_report_knowledge). The owner's Postgres DB is built from these; changes need an owner-approved CR and never run against the original DB without authorization."
+    },
+    {
+      "pattern": "company/chroma-baseline.sha256",
+      "why": "Approved ChromaDB byte baseline checked by the chroma-integrity gate. Changes only after an owner-authorized sync, recorded by CR."
+    },
+    {
+      "pattern": "test_documents/**",
+      "why": "Synthetic regression fixtures and ground_truth.json. Never edited to make a test pass; a genuine ground-truth error is a CR."
+    },
+    {
+      "pattern": "app/services/smart_report/knowledge/vector_store.py",
+      "why": "Owns the ChromaDB collection name (medical_knowledge), embedding model (BAAI/bge-small-en-v1.5, 384-d) and client path - load-bearing for the stored vectors."
+    },
+    {
+      "pattern": "requirements.txt",
+      "why": "Pinned cross-platform dependency set matching the Windows venv and the chromadb 1.5.9 on-disk format."
+    }
+  ],
+  "always": [
+    ".env",
+    ".env.*",
+    "company/witnesses.json",
+    "company/state/gates.status",
+    "company/state/adherence.log",
+    "company/state/provenance-ledger.json",
+    "company/state/install-manifest.json",
+    "company/state/.update-backups/**",
+    "company/state/gates.log",
+    "company/state/gate-output/**",
+    "data/vector_db/**",
+    "storage/ingested/**",
+    "data/reference/**"
+  ]
+}

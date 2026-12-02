@@ -1,0 +1,2570 @@
+{
+ "version": "2.0",
+ "description": "Observation normalization dictionary: canonical names, aliases (Indian/British/US spellings and abbreviations), specimen, measurement type, panel and LOINC candidates with their LOINC axes (verified against data/processed/loinc_tests.csv by tests/extraction). A LOINC candidate is attached only when specimen, property/unit and scale evidence all agree; it remains PENDING_REVIEW.",
+ "mapping_policy": {
+  "automatic_confirmation": false,
+  "preserve_original_test_name": true,
+  "preserve_source_values": true,
+  "default_review_status": "PENDING_REVIEW",
+  "statuses": [
+   "MATCHED",
+   "AMBIGUOUS",
+   "UNMATCHED"
+  ]
+ },
+ "spelling_folds": [
+  [
+   "haem",
+   "hem"
+  ],
+  [
+   "aemia",
+   "emia"
+  ],
+  [
+   "leuco",
+   "leuko"
+  ],
+  [
+   "colour",
+   "color"
+  ],
+  [
+   "sulph",
+   "sulf"
+  ],
+  [
+   "oesophag",
+   "esophag"
+  ],
+  [
+   "foetal",
+   "fetal"
+  ]
+ ],
+ "specimen_heading_patterns": {
+  "URINE": [
+   "urine",
+   "urinalysis",
+   "urinary"
+  ],
+  "STOOL": [
+   "stool",
+   "faeces",
+   "feces",
+   "faecal",
+   "fecal",
+   "motion"
+  ],
+  "BLOOD": [
+   "hematology",
+   "haematology",
+   "haemogram",
+   "hemogram",
+   "cbc",
+   "complete blood",
+   "blood count",
+   "platelet",
+   "leucocyte",
+   "leukocyte",
+   "differential",
+   "coagulation"
+  ],
+  "SERUM": [
+   "biochemistry",
+   "clinical chemistry",
+   "serology",
+   "immunology",
+   "lipid",
+   "liver function",
+   "kidney function",
+   "renal function",
+   "thyroid",
+   "electrolyte",
+   "lft",
+   "kft",
+   "rft"
+  ]
+ },
+ "name_specimen_qualifiers": {
+  "URINE": [
+   "urine",
+   "urinary"
+  ],
+  "SERUM": [
+   "serum"
+  ],
+  "PLASMA": [
+   "plasma"
+  ],
+  "BLOOD": [
+   "blood",
+   "whole blood"
+  ],
+  "STOOL": [
+   "stool",
+   "faecal",
+   "fecal"
+  ]
+ },
+ "department_headings": [
+  "hematology",
+  "haematology",
+  "biochemistry",
+  "clinical biochemistry",
+  "clinical chemistry",
+  "clinical pathology",
+  "pathology",
+  "serology",
+  "immunology",
+  "microbiology",
+  "immunoassay",
+  "hormones",
+  "endocrinology"
+ ],
+ "panels": {
+  "Complete Blood Count": {
+   "heading_patterns": [
+    "complete blood count",
+    "cbc",
+    "haemogram",
+    "hemogram",
+    "complete blood picture",
+    "blood counts"
+   ]
+  },
+  "Differential Count": {
+   "parent": "Complete Blood Count",
+   "heading_patterns": [
+    "differential",
+    "dlc"
+   ]
+  },
+  "Platelet Indices": {
+   "parent": "Complete Blood Count",
+   "heading_patterns": [
+    "platelet"
+   ]
+  },
+  "Urinalysis": {
+   "heading_patterns": [
+    "urine routine",
+    "urinalysis",
+    "urine analysis",
+    "urine examination",
+    "routine urine",
+    "complete urine",
+    "urine r m",
+    "urine re"
+   ]
+  },
+  "Lipid Profile": {
+   "heading_patterns": [
+    "lipid"
+   ]
+  },
+  "Liver Function Test": {
+   "heading_patterns": [
+    "liver function",
+    "lft",
+    "hepatic function"
+   ]
+  },
+  "Kidney Function Test": {
+   "heading_patterns": [
+    "kidney function",
+    "renal function",
+    "kft",
+    "rft"
+   ]
+  },
+  "Thyroid Profile": {
+   "heading_patterns": [
+    "thyroid"
+   ]
+  },
+  "Electrolytes": {
+   "heading_patterns": [
+    "electrolyte"
+   ]
+  },
+  "Diabetes Profile": {
+   "heading_patterns": [
+    "glucose",
+    "sugar",
+    "diabet",
+    "glycated",
+    "hba1c"
+   ]
+  },
+  "Serology": {
+   "heading_patterns": [
+    "serology",
+    "dengue",
+    "viral marker",
+    "infectious",
+    "widal"
+   ]
+  }
+ },
+ "concepts": [
+  {
+   "canonical_name": "Hemoglobin",
+   "aliases": [
+    "Haemoglobin",
+    "Hb",
+    "Hgb",
+    "Haemoglobin Hb",
+    "Hemoglobin Hb"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Complete Blood Count",
+   "loinc_candidates": [
+    {
+     "code": "718-7",
+     "system": "Bld",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Red blood cell count",
+   "aliases": [
+    "RBC Count",
+    "RBC",
+    "Total RBC Count",
+    "Red Blood Cell Count",
+    "Red Cell Count",
+    "Erythrocyte Count",
+    "Erythrocytes",
+    "R.B.C. Count",
+    "Total RBC"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "COUNT",
+   "panel": "Complete Blood Count",
+   "loinc_candidates": [
+    {
+     "code": "789-8",
+     "system": "Bld",
+     "property": "NCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Hematocrit",
+   "aliases": [
+    "Haematocrit",
+    "PCV",
+    "Packed Cell Volume",
+    "HCT",
+    "Hct",
+    "PCV Packed Cell Volume"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Complete Blood Count",
+   "loinc_candidates": [
+    {
+     "code": "20570-8",
+     "system": "Bld",
+     "property": "VFr",
+     "scale": "Qn",
+     "method_any_of": [
+      "calculat"
+     ]
+    },
+    {
+     "code": "4544-3",
+     "system": "Bld",
+     "property": "VFr",
+     "scale": "Qn",
+     "method_any_of": [
+      "automat",
+      "impedance",
+      "analy",
+      "counter"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Mean corpuscular volume",
+   "aliases": [
+    "MCV",
+    "Mean Corpuscular Volume",
+    "Mean Cell Volume"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "INDEX",
+   "panel": "Complete Blood Count",
+   "loinc_candidates": [
+    {
+     "code": "787-2",
+     "system": "RBC",
+     "property": "EntMeanVol",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Mean corpuscular hemoglobin",
+   "aliases": [
+    "MCH",
+    "Mean Corpuscular Hb",
+    "Mean Corpuscular Haemoglobin",
+    "Mean Corpuscular Hemoglobin",
+    "Mean Cell Haemoglobin"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "INDEX",
+   "panel": "Complete Blood Count",
+   "loinc_candidates": [
+    {
+     "code": "785-6",
+     "system": "RBC",
+     "property": "EntMass",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Mean corpuscular hemoglobin concentration",
+   "aliases": [
+    "MCHC",
+    "Mean Corpuscular Hb Concn",
+    "Mean Corpuscular Hb Concentration",
+    "Mean Corpuscular Haemoglobin Concentration",
+    "Mean Cell Haemoglobin Concentration"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "INDEX",
+   "panel": "Complete Blood Count",
+   "loinc_candidates": [
+    {
+     "code": "786-4",
+     "system": "RBC",
+     "property": "EntMCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Red cell distribution width - CV",
+   "aliases": [
+    "RDW-CV",
+    "RDW CV",
+    "RDW",
+    "Red Cell Distribution Width CV",
+    "RDW - CV"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "INDEX",
+   "panel": "Complete Blood Count",
+   "unit_dimensions": [
+    "PERCENT"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "788-0",
+     "system": "Bld",
+     "property": "DistWidth",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Red cell distribution width - SD",
+   "aliases": [
+    "RDW-SD",
+    "RDW SD",
+    "RDW",
+    "Red Cell Distribution Width SD",
+    "RDW - SD"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "INDEX",
+   "panel": "Complete Blood Count",
+   "unit_dimensions": [
+    "VOLUME_FL"
+   ],
+   "loinc_candidates": [],
+   "notes": "No current LOINC code configured (21000-5 is deprecated)."
+  },
+  {
+   "canonical_name": "White blood cell count",
+   "aliases": [
+    "Total Leucocytes Count",
+    "Total Leucocyte Count",
+    "Total Leukocyte Count",
+    "Total WBC Count",
+    "WBC Count",
+    "WBC",
+    "TLC",
+    "Total Count",
+    "White Blood Cell Count",
+    "White Blood Cells",
+    "Leucocyte Count",
+    "Leukocyte Count",
+    "Total White Cell Count",
+    "White Cell Count",
+    "Leukocytes",
+    "Leucocytes",
+    "Total Leucocytes"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "COUNT",
+   "panel": "Complete Blood Count",
+   "loinc_candidates": [
+    {
+     "code": "6690-2",
+     "system": "Bld",
+     "property": "NCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Neutrophils %",
+   "aliases": [
+    "Neutrophils",
+    "Neutrophil",
+    "Neutrophils %",
+    "Neutrophil Percentage",
+    "Polymorphs",
+    "Segmented Neutrophils",
+    "Neutrophils Percent"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "PERCENT"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "770-8",
+     "system": "Bld",
+     "property": "NFr",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Lymphocytes %",
+   "aliases": [
+    "Lymphocytes",
+    "Lymphocyte",
+    "Lymphocytes %",
+    "Lymphocyte Percentage",
+    "Lymphocytes Percent"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "PERCENT"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "736-9",
+     "system": "Bld",
+     "property": "NFr",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Monocytes %",
+   "aliases": [
+    "Monocytes",
+    "Monocyte",
+    "Monocytes %",
+    "Monocyte Percentage",
+    "Monocytes Percent"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "PERCENT"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "5905-5",
+     "system": "Bld",
+     "property": "NFr",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Eosinophils %",
+   "aliases": [
+    "Eosinophils",
+    "Eosinophil",
+    "Eosinophils %",
+    "Eosinophil Percentage",
+    "Eosinophils Percent"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "PERCENT"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "713-8",
+     "system": "Bld",
+     "property": "NFr",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Basophils %",
+   "aliases": [
+    "Basophils",
+    "Basophil",
+    "Basophils %",
+    "Basophil Percentage",
+    "Basophils Percent"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "PERCENT"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "706-2",
+     "system": "Bld",
+     "property": "NFr",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Absolute neutrophil count",
+   "aliases": [
+    "Absolute Neutrophils Count",
+    "Absolute Neutrophil Count",
+    "ANC",
+    "Neutrophils Absolute",
+    "Neutrophils Abs",
+    "Abs Neutrophils",
+    "Absolute Neutrophils",
+    "Neutrophils",
+    "Neutrophil"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "ABSOLUTE_COUNT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "COUNT_PER_VOLUME"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "751-8",
+     "system": "Bld",
+     "property": "NCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Absolute lymphocyte count",
+   "aliases": [
+    "Absolute Lymphocyte Count",
+    "Absolute Lymphocytes Count",
+    "ALC",
+    "Lymphocytes Absolute",
+    "Lymphocytes Abs",
+    "Abs Lymphocytes",
+    "Absolute Lymphocytes",
+    "Lymphocytes",
+    "Lymphocyte"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "ABSOLUTE_COUNT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "COUNT_PER_VOLUME"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "731-0",
+     "system": "Bld",
+     "property": "NCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Absolute monocyte count",
+   "aliases": [
+    "Absolute Monocyte Count",
+    "Absolute Monocytes Count",
+    "AMC",
+    "Monocytes Absolute",
+    "Monocytes Abs",
+    "Abs Monocytes",
+    "Absolute Monocytes",
+    "Monocytes",
+    "Monocyte"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "ABSOLUTE_COUNT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "COUNT_PER_VOLUME"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "742-7",
+     "system": "Bld",
+     "property": "NCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Absolute eosinophil count",
+   "aliases": [
+    "Absolute Eosinophil Count",
+    "Absolute Eosinophils Count",
+    "AEC",
+    "Eosinophils Absolute",
+    "Eosinophils Abs",
+    "Abs Eosinophils",
+    "Absolute Eosinophils",
+    "Eosinophils",
+    "Eosinophil"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "ABSOLUTE_COUNT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "COUNT_PER_VOLUME"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "711-2",
+     "system": "Bld",
+     "property": "NCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Absolute basophil count",
+   "aliases": [
+    "Absolute Basophil Count",
+    "Absolute Basophils Count",
+    "ABC",
+    "Basophils Absolute",
+    "Basophils Abs",
+    "Abs Basophils",
+    "Absolute Basophils",
+    "Basophils",
+    "Basophil"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "ABSOLUTE_COUNT",
+   "panel": "Differential Count",
+   "unit_dimensions": [
+    "COUNT_PER_VOLUME"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "704-7",
+     "system": "Bld",
+     "property": "NCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Platelet count",
+   "aliases": [
+    "Platelet Count",
+    "Platelets",
+    "Platelet",
+    "PLT",
+    "Total Platelet Count",
+    "Thrombocyte Count",
+    "Thrombocytes"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "COUNT",
+   "panel": "Platelet Indices",
+   "loinc_candidates": [
+    {
+     "code": "777-3",
+     "system": "Bld",
+     "property": "NCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Mean platelet volume",
+   "aliases": [
+    "MPV",
+    "Mean Platelet Volume"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "INDEX",
+   "panel": "Platelet Indices",
+   "loinc_candidates": [
+    {
+     "code": "32623-1",
+     "system": "Bld",
+     "property": "EntMeanVol",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Platelet distribution width",
+   "aliases": [
+    "PDW",
+    "Platelet Distribution Width"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "INDEX",
+   "panel": "Platelet Indices",
+   "loinc_candidates": [
+    {
+     "code": "32207-3",
+     "system": "Bld",
+     "property": "EntVol",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Platelet large cell ratio",
+   "aliases": [
+    "PLCR",
+    "P-LCR",
+    "P LCR",
+    "Platelet Large Cell Ratio"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Platelet Indices",
+   "loinc_candidates": [
+    {
+     "code": "48386-7",
+     "system": "Bld",
+     "property": "NFr",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Plateletcrit",
+   "aliases": [
+    "PCT",
+    "Plateletcrit",
+    "Platelet Crit",
+    "Thrombocrit"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Platelet Indices",
+   "unit_dimensions": [
+    "PERCENT"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "51637-7",
+     "system": "Bld",
+     "property": "VFr",
+     "scale": "Qn"
+    }
+   ],
+   "notes": "PCT in a blood/platelet context is plateletcrit (%), never procalcitonin."
+  },
+  {
+   "canonical_name": "Erythrocyte sedimentation rate",
+   "aliases": [
+    "ESR",
+    "Erythrocyte Sedimentation Rate",
+    "Sedimentation Rate"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "RATIO",
+   "panel": "Hematology",
+   "loinc_candidates": [
+    {
+     "code": "30341-2",
+     "system": "Bld",
+     "property": "Sedimentation Rate",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine volume",
+   "aliases": [
+    "Volume",
+    "Quantity",
+    "Urine Volume"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "PHYSICAL",
+   "panel": "Urinalysis",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Urine color",
+   "aliases": [
+    "Colour",
+    "Color",
+    "Urine Colour",
+    "Urine Color"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "PHYSICAL",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5778-6",
+     "system": "Urine",
+     "property": "Color",
+     "scale": "Nom"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine appearance",
+   "aliases": [
+    "Appearance",
+    "Clarity",
+    "Transparency",
+    "Urine Appearance",
+    "Urine Clarity"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "PHYSICAL",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5767-9",
+     "system": "Urine",
+     "property": "Aper",
+     "scale": "Nom"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine specific gravity",
+   "aliases": [
+    "Specific Gravity",
+    "SG",
+    "Sp Gravity",
+    "Urine Specific Gravity"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "PHYSICAL",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5811-5",
+     "system": "Urine",
+     "property": "SpGrav",
+     "scale": "SemiQn",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    },
+    {
+     "code": "2965-2",
+     "system": "Urine",
+     "property": "SpGrav",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine pH",
+   "aliases": [
+    "pH",
+    "Reaction",
+    "Reaction pH",
+    "Urine pH",
+    "Urine Reaction"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "PHYSICAL",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5803-2",
+     "system": "Urine",
+     "property": "LsCnc",
+     "scale": "SemiQn",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    },
+    {
+     "code": "2756-5",
+     "system": "Urine",
+     "property": "LsCnc",
+     "scale": "SemiQn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine protein",
+   "aliases": [
+    "Protein",
+    "Proteins",
+    "Albumin",
+    "Urine Protein",
+    "Urine Albumin"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "20454-5",
+     "system": "Urine",
+     "property": "PrThr",
+     "scale": "Ord",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    },
+    {
+     "code": "5804-0",
+     "system": "Urine",
+     "property": "MCnc",
+     "scale": "SemiQn",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine glucose",
+   "aliases": [
+    "Glucose",
+    "Sugar",
+    "Urine Glucose",
+    "Urine Sugar"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "25428-4",
+     "system": "Urine",
+     "property": "PrThr",
+     "scale": "Ord",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    },
+    {
+     "code": "5792-7",
+     "system": "Urine",
+     "property": "MCnc",
+     "scale": "SemiQn",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine ketones",
+   "aliases": [
+    "Ketone Bodies",
+    "Ketones",
+    "Ketone",
+    "Acetone",
+    "Urine Ketones"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "2514-8",
+     "system": "Urine",
+     "property": "PrThr",
+     "scale": "Ord",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    },
+    {
+     "code": "5797-6",
+     "system": "Urine",
+     "property": "MCnc",
+     "scale": "SemiQn",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine bilirubin",
+   "aliases": [
+    "Bile Pigments",
+    "Bile Pigment",
+    "Bilirubin",
+    "Urine Bilirubin"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5770-3",
+     "system": "Urine",
+     "property": "PrThr",
+     "scale": "Ord",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine bile salts",
+   "aliases": [
+    "Bile Salts",
+    "Bile Salt",
+    "Urine Bile Salts"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [],
+   "notes": "No LOINC candidate configured; serum bile acid codes must never be used."
+  },
+  {
+   "canonical_name": "Urine urobilinogen",
+   "aliases": [
+    "Urobilinogen",
+    "Urine Urobilinogen"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5818-0",
+     "system": "Urine",
+     "property": "PrThr",
+     "scale": "Ord",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    },
+    {
+     "code": "20405-7",
+     "system": "Urine",
+     "property": "MCnc",
+     "scale": "SemiQn",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine blood",
+   "aliases": [
+    "Blood",
+    "Occult Blood",
+    "Haemoglobin",
+    "Hemoglobin",
+    "Urine Blood"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5794-3",
+     "system": "Urine",
+     "property": "PrThr",
+     "scale": "Ord",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine nitrite",
+   "aliases": [
+    "Nitrite",
+    "Nitrites",
+    "Urine Nitrite"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5802-4",
+     "system": "Urine",
+     "property": "PrThr",
+     "scale": "Ord",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine leukocyte esterase",
+   "aliases": [
+    "Leukocyte Esterase",
+    "Leucocyte Esterase",
+    "Leucocytes Esterase"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5799-2",
+     "system": "Urine",
+     "property": "PrThr",
+     "scale": "Ord",
+     "method_any_of": [
+      "strip",
+      "dipstick",
+      "reagent"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine white blood cells",
+   "aliases": [
+    "Pus Cells",
+    "Pus Cell",
+    "White Cells",
+    "WBC",
+    "WBCs",
+    "Leucocytes",
+    "Leukocytes",
+    "White Blood Cells",
+    "Urine Pus Cells",
+    "Urine WBC"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "5821-4",
+     "system": "Urine sed",
+     "property": "Naric",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine red blood cells",
+   "aliases": [
+    "RBCs",
+    "RBC",
+    "Red Blood Cells",
+    "Red Cells",
+    "Erythrocytes",
+    "Urine RBC"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "13945-1",
+     "system": "Urine sed",
+     "property": "Naric",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine epithelial cells",
+   "aliases": [
+    "Epithelial Cell",
+    "Epithelial Cells",
+    "Epi Cells",
+    "Squamous Epithelial Cells"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Urine casts",
+   "aliases": [
+    "Casts",
+    "Cast",
+    "Urine Casts"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Urine crystals",
+   "aliases": [
+    "Crystals",
+    "Crystal",
+    "Urine Crystals"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Urine bacteria",
+   "aliases": [
+    "Bacteria",
+    "Urine Bacteria"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": [
+    {
+     "code": "25145-4",
+     "system": "Urine sed",
+     "property": "PrThr",
+     "scale": "Ord"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urine yeast cells",
+   "aliases": [
+    "Yeast Cells",
+    "Yeast",
+    "Budding Yeast"
+   ],
+   "specimens": [
+    "URINE"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Urinalysis",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Fasting glucose",
+   "aliases": [
+    "Fasting Blood Glucose",
+    "Fasting Glucose",
+    "Fasting Blood Sugar",
+    "FBS",
+    "Glucose Fasting",
+    "Fasting Plasma Glucose",
+    "FPG",
+    "Blood Sugar Fasting"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Diabetes Profile",
+   "loinc_candidates": [
+    {
+     "code": "1558-6",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Postprandial glucose",
+   "aliases": [
+    "Post Prandial Blood Glucose",
+    "Postprandial Blood Glucose",
+    "PPBS",
+    "Post Prandial Blood Sugar",
+    "Glucose Post Prandial",
+    "PP Blood Sugar",
+    "Blood Sugar PP",
+    "Post Prandial Glucose"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Diabetes Profile",
+   "loinc_candidates": [
+    {
+     "code": "1521-4",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Glucose",
+   "aliases": [
+    "Glucose",
+    "Blood Glucose",
+    "Random Blood Glucose",
+    "Random Blood Sugar",
+    "RBS",
+    "Blood Sugar",
+    "Plasma Glucose",
+    "Serum Glucose",
+    "Glucose Random"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Biochemistry",
+   "loinc_candidates": [
+    {
+     "code": "2345-7",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    },
+    {
+     "code": "2339-0",
+     "system": "Bld",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Hemoglobin A1c",
+   "aliases": [
+    "HbA1c",
+    "Glycated Haemoglobin",
+    "Glycated Hemoglobin",
+    "Glycosylated Haemoglobin",
+    "Glycosylated Hemoglobin",
+    "HbA1C",
+    "A1c"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "PERCENT",
+   "panel": "Diabetes Profile",
+   "unit_dimensions": [
+    "PERCENT"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "4548-4",
+     "system": "Bld",
+     "property": "MFr",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Urea",
+   "aliases": [
+    "Urea",
+    "Blood Urea",
+    "Serum Urea"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Kidney Function Test",
+   "loinc_candidates": [
+    {
+     "code": "3091-6",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Blood urea nitrogen",
+   "aliases": [
+    "BUN",
+    "Blood Urea Nitrogen",
+    "Urea Nitrogen",
+    "Serum Urea Nitrogen"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Kidney Function Test",
+   "loinc_candidates": [
+    {
+     "code": "3094-0",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Creatinine",
+   "aliases": [
+    "Creatinine",
+    "Serum Creatinine",
+    "Blood Creatinine",
+    "S Creatinine"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Kidney Function Test",
+   "loinc_candidates": [
+    {
+     "code": "2160-0",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Uric acid",
+   "aliases": [
+    "Uric Acid",
+    "Serum Uric Acid",
+    "Urate"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Kidney Function Test",
+   "loinc_candidates": [
+    {
+     "code": "3084-1",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Sodium",
+   "aliases": [
+    "Sodium",
+    "Na",
+    "Serum Sodium",
+    "Na+"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Electrolytes",
+   "loinc_candidates": [
+    {
+     "code": "2951-2",
+     "system": "Ser/Plas",
+     "property": "SCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Potassium",
+   "aliases": [
+    "Potassium",
+    "K",
+    "Serum Potassium",
+    "K+"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Electrolytes",
+   "loinc_candidates": [
+    {
+     "code": "2823-3",
+     "system": "Ser/Plas",
+     "property": "SCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Chloride",
+   "aliases": [
+    "Chloride",
+    "Cl",
+    "Serum Chloride",
+    "Cl-"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Electrolytes",
+   "loinc_candidates": [
+    {
+     "code": "2075-0",
+     "system": "Ser/Plas",
+     "property": "SCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Calcium",
+   "aliases": [
+    "Calcium",
+    "Serum Calcium",
+    "Total Calcium",
+    "Calcium Total",
+    "Ca"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Biochemistry",
+   "loinc_candidates": [
+    {
+     "code": "17861-6",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Total cholesterol",
+   "aliases": [
+    "Total Cholesterol",
+    "Cholesterol",
+    "Serum Cholesterol",
+    "Cholesterol Total",
+    "S Cholesterol"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Lipid Profile",
+   "loinc_candidates": [
+    {
+     "code": "2093-3",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Triglycerides",
+   "aliases": [
+    "Triglycerides",
+    "Triglyceride",
+    "TG",
+    "Serum Triglycerides",
+    "TGL"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Lipid Profile",
+   "loinc_candidates": [
+    {
+     "code": "2571-8",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "HDL cholesterol",
+   "aliases": [
+    "HDL Cholesterol",
+    "HDL",
+    "HDL-C",
+    "HDL Cholesterol Direct",
+    "High Density Lipoprotein",
+    "Cholesterol HDL"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Lipid Profile",
+   "loinc_candidates": [
+    {
+     "code": "2085-9",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "LDL cholesterol",
+   "aliases": [
+    "LDL Cholesterol",
+    "LDL",
+    "LDL-C",
+    "Low Density Lipoprotein",
+    "Cholesterol LDL",
+    "LDL Cholesterol Calculated"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Lipid Profile",
+   "loinc_candidates": [
+    {
+     "code": "13457-7",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn",
+     "method_any_of": [
+      "calculat"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "VLDL cholesterol",
+   "aliases": [
+    "VLDL Cholesterol",
+    "VLDL",
+    "VLDL-C",
+    "Very Low Density Lipoprotein"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Lipid Profile",
+   "loinc_candidates": [
+    {
+     "code": "13458-5",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn",
+     "method_any_of": [
+      "calculat"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Total cholesterol/HDL ratio",
+   "aliases": [
+    "Total Cholesterol/HDL Ratio",
+    "TC/HDL Ratio",
+    "Cholesterol/HDL Ratio",
+    "Total Cholesterol HDL Ratio",
+    "CHOL/HDL Ratio"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "RATIO",
+   "panel": "Lipid Profile",
+   "loinc_candidates": [
+    {
+     "code": "9830-1",
+     "system": "Ser/Plas",
+     "property": "MRto",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "LDL/HDL ratio",
+   "aliases": [
+    "LDL/HDL Ratio",
+    "LDL HDL Ratio"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "RATIO",
+   "panel": "Lipid Profile",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Total bilirubin",
+   "aliases": [
+    "Total Bilirubin",
+    "Bilirubin Total",
+    "Serum Bilirubin Total",
+    "S Bilirubin Total",
+    "Bilirubin"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "1975-2",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Direct bilirubin",
+   "aliases": [
+    "Direct Bilirubin",
+    "Bilirubin Direct",
+    "Conjugated Bilirubin",
+    "Bilirubin Conjugated"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "1968-7",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Indirect bilirubin",
+   "aliases": [
+    "Indirect Bilirubin",
+    "Bilirubin Indirect",
+    "Unconjugated Bilirubin",
+    "Bilirubin Unconjugated"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "1971-1",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Aspartate aminotransferase",
+   "aliases": [
+    "AST",
+    "SGOT",
+    "AST SGOT",
+    "SGOT AST",
+    "Aspartate Aminotransferase",
+    "Aspartate Transaminase"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "ACTIVITY",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "1920-8",
+     "system": "Ser/Plas",
+     "property": "CCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Alanine aminotransferase",
+   "aliases": [
+    "ALT",
+    "SGPT",
+    "ALT SGPT",
+    "SGPT ALT",
+    "Alanine Aminotransferase",
+    "Alanine Transaminase"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "ACTIVITY",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "1742-6",
+     "system": "Ser/Plas",
+     "property": "CCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Alkaline phosphatase",
+   "aliases": [
+    "ALP",
+    "Alkaline Phosphatase",
+    "Alk Phosphatase",
+    "Serum Alkaline Phosphatase"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "ACTIVITY",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "6768-6",
+     "system": "Ser/Plas",
+     "property": "CCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Gamma glutamyl transferase",
+   "aliases": [
+    "GGT",
+    "GGTP",
+    "Gamma GT",
+    "Gamma Glutamyl Transferase",
+    "Gamma Glutamyl Transpeptidase"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "ACTIVITY",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "2324-2",
+     "system": "Ser/Plas",
+     "property": "CCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Total protein",
+   "aliases": [
+    "Total Protein",
+    "Total Proteins",
+    "Serum Protein",
+    "Serum Total Protein",
+    "Protein Total",
+    "Protein",
+    "Proteins"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "2885-2",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Albumin",
+   "aliases": [
+    "Albumin",
+    "Serum Albumin",
+    "S Albumin"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "1751-7",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Globulin",
+   "aliases": [
+    "Globulin",
+    "Serum Globulin"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "10834-0",
+     "system": "Ser",
+     "property": "MCnc",
+     "scale": "Qn",
+     "method_any_of": [
+      "calculat"
+     ]
+    }
+   ]
+  },
+  {
+   "canonical_name": "Albumin/globulin ratio",
+   "aliases": [
+    "A/G Ratio",
+    "AG Ratio",
+    "Albumin Globulin Ratio",
+    "Albumin/Globulin Ratio",
+    "A G Ratio"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "RATIO",
+   "panel": "Liver Function Test",
+   "loinc_candidates": [
+    {
+     "code": "1759-0",
+     "system": "Ser/Plas",
+     "property": "MRto",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Thyroid stimulating hormone",
+   "aliases": [
+    "TSH",
+    "Thyroid Stimulating Hormone",
+    "Thyrotropin",
+    "TSH Ultrasensitive",
+    "Ultrasensitive TSH"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Thyroid Profile",
+   "loinc_candidates": [
+    {
+     "code": "3016-3",
+     "system": "Ser/Plas",
+     "property": "ACnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Triiodothyronine",
+   "aliases": [
+    "T3",
+    "Total T3",
+    "T3 Total",
+    "Total Triiodothyronine",
+    "Triiodothyronine T3"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Thyroid Profile",
+   "loinc_candidates": [
+    {
+     "code": "3053-6",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Thyroxine",
+   "aliases": [
+    "T4",
+    "Total T4",
+    "T4 Total",
+    "Total Thyroxine",
+    "Thyroxine T4"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Thyroid Profile",
+   "loinc_candidates": [
+    {
+     "code": "3026-2",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Free T3",
+   "aliases": [
+    "FT3",
+    "Free Triiodothyronine"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Thyroid Profile",
+   "loinc_candidates": [
+    {
+     "code": "3051-0",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Free T4",
+   "aliases": [
+    "FT4",
+    "Free Thyroxine"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Thyroid Profile",
+   "loinc_candidates": [
+    {
+     "code": "3024-7",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "C-reactive protein",
+   "aliases": [
+    "CRP",
+    "C Reactive Protein",
+    "C-Reactive Protein",
+    "CRP Quantitative",
+    "Quantitative CRP"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Serology",
+   "loinc_candidates": [
+    {
+     "code": "1988-5",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ]
+  },
+  {
+   "canonical_name": "Procalcitonin",
+   "aliases": [
+    "Procalcitonin",
+    "PCT",
+    "Serum Procalcitonin"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA",
+    "BLOOD"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Biochemistry",
+   "unit_dimensions": [
+    "MASS_CONC"
+   ],
+   "loinc_candidates": [
+    {
+     "code": "33959-8",
+     "system": "Ser/Plas",
+     "property": "MCnc",
+     "scale": "Qn"
+    }
+   ],
+   "notes": "PCT means procalcitonin only with serum/plasma and a mass-concentration unit."
+  },
+  {
+   "canonical_name": "Dengue NS1 antigen",
+   "aliases": [
+    "Dengue NS1 Antigen",
+    "Dengue NS1",
+    "NS1 Antigen",
+    "NS1 Ag",
+    "Dengue NS1 Ag"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Dengue IgG antibody",
+   "aliases": [
+    "Dengue IgG Antibody",
+    "Dengue IgG",
+    "Dengue Antibody IgG"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Dengue IgM antibody",
+   "aliases": [
+    "Dengue IgM Antibody",
+    "Dengue IgM",
+    "Dengue Antibody IgM"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Hepatitis B surface antigen",
+   "aliases": [
+    "HBsAg",
+    "Hepatitis B Surface Antigen",
+    "Australia Antigen",
+    "HBs Ag"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "HIV 1 and 2 antibody",
+   "aliases": [
+    "HIV",
+    "HIV 1 & 2",
+    "HIV I & II",
+    "HIV 1 & 2 Antibody",
+    "HIV I & II Antibody",
+    "HIV 1 and 2 Antibodies",
+    "HIV Antibody",
+    "HIV Antibodies",
+    "HIV 1 2 Antibody"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Hepatitis C antibody",
+   "aliases": [
+    "HCV",
+    "Anti HCV",
+    "Anti HCV Antibody",
+    "HCV Antibody",
+    "Hepatitis C Antibody",
+    "Anti-HCV"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "VDRL",
+   "aliases": [
+    "VDRL",
+    "RPR",
+    "Syphilis Screening"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Rheumatoid factor",
+   "aliases": [
+    "RA Factor",
+    "Rheumatoid Factor",
+    "RF"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Malaria antigen",
+   "aliases": [
+    "Malaria Antigen",
+    "Malaria Parasite Antigen",
+    "Malaria Ag",
+    "MP Antigen"
+   ],
+   "specimens": [
+    "BLOOD"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Widal test",
+   "aliases": [
+    "Widal",
+    "Widal Test"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "QUALITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Salmonella typhi O antibody",
+   "aliases": [
+    "Widal S. Typhi O",
+    "S. Typhi O",
+    "S Typhi O",
+    "Widal Typhi O",
+    "Typhi O",
+    "Salmonella Typhi O"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Salmonella typhi H antibody",
+   "aliases": [
+    "Widal S. Typhi H",
+    "S. Typhi H",
+    "S Typhi H",
+    "Widal Typhi H",
+    "Typhi H",
+    "Salmonella Typhi H"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Salmonella paratyphi AH antibody",
+   "aliases": [
+    "Widal S. Paratyphi AH",
+    "S. Paratyphi AH",
+    "S Paratyphi AH",
+    "Paratyphi AH",
+    "Widal Paratyphi AH"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Salmonella paratyphi BH antibody",
+   "aliases": [
+    "Widal S. Paratyphi BH",
+    "S. Paratyphi BH",
+    "S Paratyphi BH",
+    "Paratyphi BH",
+    "Widal Paratyphi BH"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "SEMI_QUANTITATIVE",
+   "panel": "Serology",
+   "loinc_candidates": []
+  },
+  {
+   "canonical_name": "Anti streptolysin O",
+   "aliases": [
+    "ASO",
+    "ASLO",
+    "ASO Titre",
+    "ASO Titer",
+    "Anti Streptolysin O",
+    "Antistreptolysin O"
+   ],
+   "specimens": [
+    "SERUM",
+    "PLASMA"
+   ],
+   "measurement_type": "CONCENTRATION",
+   "panel": "Serology",
+   "loinc_candidates": []
+  }
+ ]
+}

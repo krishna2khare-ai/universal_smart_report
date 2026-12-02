@@ -1,0 +1,6 @@
+# Legacy SQL-based patient-data source pipeline (SQL Server / MySQL).
+# EXCLUDED from the active Smart Report workflow (2026-12-01 scope decision).
+# Kept only so the historical code can still be exercised deliberately.
+# pyodbc additionally needs an ODBC driver manager (unixODBC on macOS).
+pyodbc==5.5.0
+PyMySQL==1.2.4

@@ -1,0 +1,113 @@
+{
+  "training/TRN_001_digital_cbc.pdf": {
+    "expected_type": "DIGITAL_PDF",
+    "pages": [
+      {
+        "content_type": "CLINICAL_RESULTS",
+        "method": "PYMUPDF",
+        "observations": [
+          [
+            "Hemoglobin",
+            "13.4",
+            "g/dL",
+            "12.0 - 15.5"
+          ],
+          [
+            "Total WBC Count",
+            "7,400",
+            "cells/uL",
+            "4,000 - 11,000"
+          ],
+          [
+            "Neutrophils",
+            "62",
+            "%",
+            "40 - 75"
+          ],
+          [
+            "Lymphocytes",
+            "29",
+            "%",
+            "20 - 45"
+          ],
+          [
+            "Platelet Count",
+            "2.45",
+            "lakh/uL",
+            "1.5 - 4.5"
+          ]
+        ]
+      }
+    ]
+  },
+  "training/TRN_002_scanned_biochemistry.pdf": {
+    "expected_type": "SCANNED_PDF",
+    "pages": [
+      {
+        "content_type": "CLINICAL_RESULTS",
+        "method": "RAPIDOCR",
+        "observations": [
+          [
+            "Fasting Blood Glucose",
+            "108",
+            "mg/dL",
+            "70 - 99"
+          ],
+          [
+            "Urea",
+            "24",
+            "mg/dL",
+            "15 - 40"
+          ],
+          [
+            "Creatinine",
+            "0.8",
+            "mg/dL",
+            "0.6 - 1.1"
+          ],
+          [
+            "Total Cholesterol",
+            "178",
+            "mg/dL",
+            "< 200"
+          ],
+          [
+            "Triglycerides",
+            "145",
+            "mg/dL",
+            "< 150"
+          ]
+        ]
+      }
+    ]
+  },
+  "training/TRN_003_digital_serology.pdf": {
+    "expected_type": "DIGITAL_PDF",
+    "pages": [
+      {
+        "content_type": "CLINICAL_RESULTS",
+        "method": "PYMUPDF",
+        "observations": [
+          [
+            "Dengue NS1 Antigen",
+            "NEGATIVE",
+            "-",
+            "Negative"
+          ],
+          [
+            "Dengue IgG Antibody",
+            "NEGATIVE",
+            "-",
+            "Negative"
+          ],
+          [
+            "Dengue IgM Antibody",
+            "NEGATIVE",
+            "-",
+            "Negative"
+          ]
+        ]
+      }
+    ]
+  }
+}

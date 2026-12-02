@@ -1,0 +1,50 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+storage/ingested/*
+storage/processed/*
+storage/generated_reports/*
+data/uploads/*
+data/extracted/*
+*.log
+
+# --- added 2026-12-01 at git baseline (claude-company adoption) ---
+# macOS / exFAT metadata
+._*
+.DS_Store
+# local virtual environments (Windows .venv above; macOS venv lives outside the project)
+.venv*/
+# Claude Code local state
+.claude/settings.local.json
+.claude/worktrees/
+.claude/scheduled_tasks.lock
+# Real patient documents and anything derived from them - never in git
+storage/
+test_documents/*.pdf
+# Snapshots and archives (raw DB directory copies, source zips)
+*.zip
+# Generated / exported artifacts
+chroma_indexed_records.json
+# Large or licensed data assets - kept on disk, backed up separately
+/data/*
+!/data/evaluation/
+/data/evaluation/reports/
+!/data/knowledge_ingestion/
+!/data/knowledge_linking/
+!/data/knowledge_crawler/
+/data/knowledge_crawler/*
+!/data/knowledge_crawler/icmr_seeds.example.json
+# company gate-runner machine output (rewritten every run)
+company/state/gate-output/
+# env files other than the committed env.example template (contents unverified - see company/state/WORRIES.md)
+.env.*
+
+# Real sample / reference reports dropped in the root (patient data) - never in git
+/*.pdf

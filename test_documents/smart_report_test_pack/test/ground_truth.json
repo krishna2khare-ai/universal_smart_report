@@ -1,0 +1,167 @@
+{
+  "test/TST_001_scanned_urine.pdf": {
+    "expected_type": "SCANNED_PDF",
+    "pages": [
+      {
+        "content_type": "CLINICAL_RESULTS",
+        "method": "RAPIDOCR",
+        "observations": [
+          [
+            "Colour",
+            "Pale Yellow",
+            "-",
+            "Pale Yellow"
+          ],
+          [
+            "Appearance",
+            "Clear",
+            "-",
+            "Clear"
+          ],
+          [
+            "Specific Gravity",
+            "1.020",
+            "-",
+            "1.005 - 1.030"
+          ],
+          [
+            "pH",
+            "6.0",
+            "-",
+            "5.0 - 8.0"
+          ],
+          [
+            "Protein",
+            "Negative",
+            "-",
+            "Negative"
+          ],
+          [
+            "Glucose",
+            "Negative",
+            "-",
+            "Negative"
+          ]
+        ]
+      }
+    ]
+  },
+  "test/TST_002_digital_biochemistry.pdf": {
+    "expected_type": "DIGITAL_PDF",
+    "pages": [
+      {
+        "content_type": "CLINICAL_RESULTS",
+        "method": "PYMUPDF",
+        "observations": [
+          [
+            "Fasting Blood Glucose",
+            "108",
+            "mg/dL",
+            "70 - 99"
+          ],
+          [
+            "Urea",
+            "24",
+            "mg/dL",
+            "15 - 40"
+          ],
+          [
+            "Creatinine",
+            "0.8",
+            "mg/dL",
+            "0.6 - 1.1"
+          ],
+          [
+            "Total Cholesterol",
+            "178",
+            "mg/dL",
+            "< 200"
+          ],
+          [
+            "Triglycerides",
+            "145",
+            "mg/dL",
+            "< 150"
+          ]
+        ]
+      }
+    ]
+  },
+  "test/TST_003_mixed_digital_scanned.pdf": {
+    "expected_type": "MIXED_PDF",
+    "pages": [
+      {
+        "content_type": "CLINICAL_RESULTS",
+        "method": "PYMUPDF",
+        "observations": [
+          [
+            "Hemoglobin",
+            "13.4",
+            "g/dL",
+            "12.0 - 15.5"
+          ],
+          [
+            "Total WBC Count",
+            "7,400",
+            "cells/uL",
+            "4,000 - 11,000"
+          ],
+          [
+            "Neutrophils",
+            "62",
+            "%",
+            "40 - 75"
+          ],
+          [
+            "Lymphocytes",
+            "29",
+            "%",
+            "20 - 45"
+          ],
+          [
+            "Platelet Count",
+            "2.45",
+            "lakh/uL",
+            "1.5 - 4.5"
+          ]
+        ]
+      },
+      {
+        "content_type": "CLINICAL_RESULTS",
+        "method": "RAPIDOCR",
+        "observations": [
+          [
+            "Fasting Blood Glucose",
+            "108",
+            "mg/dL",
+            "70 - 99"
+          ],
+          [
+            "Urea",
+            "24",
+            "mg/dL",
+            "15 - 40"
+          ],
+          [
+            "Creatinine",
+            "0.8",
+            "mg/dL",
+            "0.6 - 1.1"
+          ],
+          [
+            "Total Cholesterol",
+            "178",
+            "mg/dL",
+            "< 200"
+          ],
+          [
+            "Triglycerides",
+            "145",
+            "mg/dL",
+            "< 150"
+          ]
+        ]
+      }
+    ]
+  }
+}

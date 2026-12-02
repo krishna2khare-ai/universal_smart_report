@@ -1,0 +1,17 @@
+{
+  "$comment": "FR-EXP-02 panel intros. Maps a report panel (the canonical names produced by observation normalization, plus heading words a lab may print) to the MedlinePlus page that is ABOUT the whole panel. documents = panel pages (base https://medlineplus.gov/lab-tests/). For a panel with no page of its own, mention + mention_documents name member-test pages whose sentences describe the panel; only the sentences naming the panel are used. A panel with neither is a known knowledge gap (gap_note): no intro is generated and the renderer keeps its static intro. Aliases match whole words of the panel name; the longest matching alias wins. A relevance signal only: status, content-use and licensing checks still apply.",
+  "base_url": "https://medlineplus.gov/lab-tests/",
+  "panels": [
+    {"panel": "Complete Blood Count", "aliases": ["complete blood count", "cbc", "haemogram", "hemogram", "complete blood picture", "full blood count", "blood counts"], "documents": ["complete-blood-count-cbc"]},
+    {"panel": "Differential Count", "aliases": ["differential count", "differential", "dlc", "differential leucocyte count", "differential leukocyte count"], "documents": ["blood-differential"]},
+    {"panel": "Platelet Indices", "aliases": ["platelet indices", "platelet", "platelets"], "documents": ["platelet-tests"]},
+    {"panel": "Urinalysis", "aliases": ["urinalysis", "urine routine", "urine analysis", "urine examination", "routine urine", "complete urine", "urine r m", "urine re"], "documents": [], "mention": "urinalysis", "mention_documents": ["protein-in-urine", "nitrites-in-urine", "mucus-in-urine", "blood-in-urine"]},
+    {"panel": "Lipid Profile", "aliases": ["lipid profile", "lipid panel", "lipid"], "documents": ["cholesterol-levels"]},
+    {"panel": "Liver Function Test", "aliases": ["liver function test", "liver function", "lft", "hepatic function"], "documents": ["liver-function-tests"]},
+    {"panel": "Electrolytes", "aliases": ["electrolytes", "electrolyte"], "documents": ["electrolyte-panel"]},
+    {"panel": "Diabetes Profile", "aliases": ["diabetes profile", "diabetes", "blood sugar", "glycated", "glycosylated"], "documents": ["diabetes-tests"]},
+    {"panel": "Kidney Function Test", "aliases": ["kidney function test", "kidney function", "renal function", "renal profile", "kft", "rft"], "documents": [], "gap_note": "No kidney-function panel page in the knowledge store."},
+    {"panel": "Thyroid Profile", "aliases": ["thyroid profile", "thyroid"], "documents": [], "gap_note": "No thyroid panel page in the knowledge store."},
+    {"panel": "Serology", "aliases": ["serology", "viral marker", "widal"], "documents": [], "gap_note": "No serology panel page in the knowledge store."}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "status": "green",
+  "ran_at": "2026-12-01T18:25:46Z",
+  "work_hash": "tree:e43caf0d334d9f1105ea5aa73a9f4ea0c1258501",
+  "gates": [
+    {
+      "name": "models",
+      "ok": true,
+      "detail": "all agent models agree with company/models.json"
+    },
+    {
+      "name": "compile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chroma-integrity",
+      "ok": true,
+      "detail": "chroma store matches approved baseline"
+    },
+    {
+      "name": "tests",
+      "ok": true,
+      "detail": "sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute"
+    }
+  ],
+  "checksum": "f41423e14c72f56753ea97bdf32e03d2f3c3b83de762db1775eb7d7aac7ad1bb"
+}

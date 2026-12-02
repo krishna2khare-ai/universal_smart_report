@@ -1,0 +1,3 @@
+# Generated corpus: keep bytes exactly as written (LF JSON, binary PDF) on every platform.
+*.json -text
+*.pdf binary

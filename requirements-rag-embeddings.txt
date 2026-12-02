@@ -1,0 +1,4 @@
+# Python dependencies for the RAG embedding phase
+sentence-transformers>=3.0.0
+pgvector>=0.3.0
+psycopg[binary]>=3.1

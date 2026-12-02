@@ -1,0 +1,518 @@
+{
+  "$comment": "Synthetic lab-report corpus (FR-SYN-01..03). Fictional data only - not for clinical use.",
+  "generator": "scripts/synthetic/generate_synthetic_lab_reports.py",
+  "generator_version": "1",
+  "seed": 20261201,
+  "document_count": 20,
+  "documents": [
+    {
+      "stem": "SYN_01_s1_cbc_urine_digital",
+      "pdf": "SYN_01_s1_cbc_urine_digital.pdf",
+      "answer_key": "SYN_01_s1_cbc_urine_digital.expected.json",
+      "layout": "S1",
+      "document_kind": "digital",
+      "page_count": 4,
+      "page_kinds": [
+        "digital",
+        "digital",
+        "digital",
+        "digital"
+      ],
+      "departments": [
+        "HEMATOLOGY",
+        "CLINICAL PATHOLOGY"
+      ],
+      "test_families": [
+        "hematology",
+        "urine"
+      ],
+      "observation_count": 40,
+      "observations_per_page": {
+        "1": 19,
+        "2": 5,
+        "3": 16,
+        "4": 0
+      },
+      "sha256": "173d1ff415f99f32ed7372f926a354deeaa0381a00f02169c1f79518f8774e52"
+    },
+    {
+      "stem": "SYN_02_s1_cbc_esr_digital",
+      "pdf": "SYN_02_s1_cbc_esr_digital.pdf",
+      "answer_key": "SYN_02_s1_cbc_esr_digital.expected.json",
+      "layout": "S1",
+      "document_kind": "digital",
+      "page_count": 2,
+      "page_kinds": [
+        "digital",
+        "digital"
+      ],
+      "departments": [
+        "HEMATOLOGY"
+      ],
+      "test_families": [
+        "hematology"
+      ],
+      "observation_count": 25,
+      "observations_per_page": {
+        "1": 19,
+        "2": 6
+      },
+      "sha256": "171f4a97af7c604e1ef6a89b1d9ef1f36dc20c341d634ec9e0fbfe155356c1fe"
+    },
+    {
+      "stem": "SYN_03_s1_urine_extended_digital",
+      "pdf": "SYN_03_s1_urine_extended_digital.pdf",
+      "answer_key": "SYN_03_s1_urine_extended_digital.expected.json",
+      "layout": "S1",
+      "document_kind": "digital",
+      "page_count": 3,
+      "page_kinds": [
+        "digital",
+        "digital",
+        "digital"
+      ],
+      "departments": [
+        "CLINICAL PATHOLOGY"
+      ],
+      "test_families": [
+        "urine"
+      ],
+      "observation_count": 19,
+      "observations_per_page": {
+        "1": 16,
+        "2": 3,
+        "3": 0
+      },
+      "sha256": "ecba1a3f72b4e20e48db1da1142bd313477316205b62f2a0e7b9183581036d90"
+    },
+    {
+      "stem": "SYN_04_s1_liver_kidney_digital",
+      "pdf": "SYN_04_s1_liver_kidney_digital.pdf",
+      "answer_key": "SYN_04_s1_liver_kidney_digital.expected.json",
+      "layout": "S1",
+      "document_kind": "digital",
+      "page_count": 2,
+      "page_kinds": [
+        "digital",
+        "digital"
+      ],
+      "departments": [
+        "BIOCHEMISTRY"
+      ],
+      "test_families": [
+        "kidney",
+        "liver"
+      ],
+      "observation_count": 19,
+      "observations_per_page": {
+        "1": 17,
+        "2": 2
+      },
+      "sha256": "499118f459abe491df2fa3d925ced4d8ff6e421c6ab96708936d1059d428439f"
+    },
+    {
+      "stem": "SYN_05_s1_sugar_lipid_digital",
+      "pdf": "SYN_05_s1_sugar_lipid_digital.pdf",
+      "answer_key": "SYN_05_s1_sugar_lipid_digital.expected.json",
+      "layout": "S1",
+      "document_kind": "digital",
+      "page_count": 1,
+      "page_kinds": [
+        "digital"
+      ],
+      "departments": [
+        "BIOCHEMISTRY"
+      ],
+      "test_families": [
+        "biochemistry",
+        "lipid"
+      ],
+      "observation_count": 9,
+      "observations_per_page": {
+        "1": 9
+      },
+      "sha256": "0ac08f55bf614fefb91735dd7237b1a9ac0618b678a00908067ed21c4947582a"
+    },
+    {
+      "stem": "SYN_06_s1_thyroid_digital",
+      "pdf": "SYN_06_s1_thyroid_digital.pdf",
+      "answer_key": "SYN_06_s1_thyroid_digital.expected.json",
+      "layout": "S1",
+      "document_kind": "digital",
+      "page_count": 1,
+      "page_kinds": [
+        "digital"
+      ],
+      "departments": [
+        "IMMUNOLOGY"
+      ],
+      "test_families": [
+        "thyroid"
+      ],
+      "observation_count": 5,
+      "observations_per_page": {
+        "1": 5
+      },
+      "sha256": "7ae9d3c3d2b3f1f8748629885d058f7f0cc73c4e42d3977abe677fcb6c29ad29"
+    },
+    {
+      "stem": "SYN_07_s1_serology_digital",
+      "pdf": "SYN_07_s1_serology_digital.pdf",
+      "answer_key": "SYN_07_s1_serology_digital.expected.json",
+      "layout": "S1",
+      "document_kind": "digital",
+      "page_count": 2,
+      "page_kinds": [
+        "digital",
+        "digital"
+      ],
+      "departments": [
+        "SEROLOGY"
+      ],
+      "test_families": [
+        "serology"
+      ],
+      "observation_count": 12,
+      "observations_per_page": {
+        "1": 12,
+        "2": 0
+      },
+      "sha256": "c2fb9fb36161754e712a8bacdf5ce79fbc6e0d139c187de6cacd7b27f6c77c0e"
+    },
+    {
+      "stem": "SYN_08_s1_cbc_urine_scanned",
+      "pdf": "SYN_08_s1_cbc_urine_scanned.pdf",
+      "answer_key": "SYN_08_s1_cbc_urine_scanned.expected.json",
+      "layout": "S1",
+      "document_kind": "scanned",
+      "page_count": 4,
+      "page_kinds": [
+        "scanned",
+        "scanned",
+        "scanned",
+        "scanned"
+      ],
+      "departments": [
+        "HEMATOLOGY",
+        "CLINICAL PATHOLOGY"
+      ],
+      "test_families": [
+        "hematology",
+        "urine"
+      ],
+      "observation_count": 40,
+      "observations_per_page": {
+        "1": 19,
+        "2": 5,
+        "3": 16,
+        "4": 0
+      },
+      "sha256": "84e8c56c657f5efbdb8d64b8854e044538badeaf68c354b7716ddc7f11fc60a7"
+    },
+    {
+      "stem": "SYN_09_s1_liver_lipid_scanned",
+      "pdf": "SYN_09_s1_liver_lipid_scanned.pdf",
+      "answer_key": "SYN_09_s1_liver_lipid_scanned.expected.json",
+      "layout": "S1",
+      "document_kind": "scanned",
+      "page_count": 2,
+      "page_kinds": [
+        "scanned",
+        "scanned"
+      ],
+      "departments": [
+        "BIOCHEMISTRY"
+      ],
+      "test_families": [
+        "lipid",
+        "liver"
+      ],
+      "observation_count": 17,
+      "observations_per_page": {
+        "1": 17,
+        "2": 0
+      },
+      "sha256": "5c8121781c6c7932e353d043a4d4511271e17464747ef8fc3f22764a8a603f96"
+    },
+    {
+      "stem": "SYN_10_s1_cbc_kidney_mixed",
+      "pdf": "SYN_10_s1_cbc_kidney_mixed.pdf",
+      "answer_key": "SYN_10_s1_cbc_kidney_mixed.expected.json",
+      "layout": "S1",
+      "document_kind": "mixed",
+      "page_count": 3,
+      "page_kinds": [
+        "digital",
+        "digital",
+        "scanned"
+      ],
+      "departments": [
+        "HEMATOLOGY",
+        "BIOCHEMISTRY"
+      ],
+      "test_families": [
+        "hematology",
+        "kidney"
+      ],
+      "observation_count": 32,
+      "observations_per_page": {
+        "1": 19,
+        "2": 5,
+        "3": 8
+      },
+      "sha256": "83ef8b1befd8cb1667185521ea71faef3fc5ba6254cbf7bb3076bfc43cfc74e6"
+    },
+    {
+      "stem": "SYN_11_s1_health_check_digital",
+      "pdf": "SYN_11_s1_health_check_digital.pdf",
+      "answer_key": "SYN_11_s1_health_check_digital.expected.json",
+      "layout": "S1",
+      "document_kind": "digital",
+      "page_count": 7,
+      "page_kinds": [
+        "digital",
+        "digital",
+        "digital",
+        "digital",
+        "digital",
+        "digital",
+        "digital"
+      ],
+      "departments": [
+        "HEMATOLOGY",
+        "BIOCHEMISTRY",
+        "IMMUNOLOGY",
+        "CLINICAL PATHOLOGY"
+      ],
+      "test_families": [
+        "biochemistry",
+        "hematology",
+        "kidney",
+        "lipid",
+        "liver",
+        "thyroid",
+        "urine"
+      ],
+      "observation_count": 71,
+      "observations_per_page": {
+        "1": 19,
+        "2": 6,
+        "3": 16,
+        "4": 11,
+        "5": 3,
+        "6": 16,
+        "7": 0
+      },
+      "sha256": "5515b9cf6d187f00f4490fafcf90ae38c8f193a9a32994823220b78edb5a9f2b"
+    },
+    {
+      "stem": "SYN_12_pack_biochemistry_digital",
+      "pdf": "SYN_12_pack_biochemistry_digital.pdf",
+      "answer_key": "SYN_12_pack_biochemistry_digital.expected.json",
+      "layout": "PACK",
+      "document_kind": "digital",
+      "page_count": 1,
+      "page_kinds": [
+        "digital"
+      ],
+      "departments": [
+        "BIOCHEMISTRY"
+      ],
+      "test_families": [
+        "biochemistry",
+        "kidney"
+      ],
+      "observation_count": 7,
+      "observations_per_page": {
+        "1": 7
+      },
+      "sha256": "56c215904c71b7c9d3f6dba3bf4921dbd2e844aa263e48e33fd4174672f5626d"
+    },
+    {
+      "stem": "SYN_13_pack_lipid_digital",
+      "pdf": "SYN_13_pack_lipid_digital.pdf",
+      "answer_key": "SYN_13_pack_lipid_digital.expected.json",
+      "layout": "PACK",
+      "document_kind": "digital",
+      "page_count": 1,
+      "page_kinds": [
+        "digital"
+      ],
+      "departments": [
+        "LIPID PROFILE"
+      ],
+      "test_families": [
+        "lipid"
+      ],
+      "observation_count": 6,
+      "observations_per_page": {
+        "1": 6
+      },
+      "sha256": "ee1d79092cbfa70667ff06d7c40a1212eeb8f53bee3d95083731841fe9b915ba"
+    },
+    {
+      "stem": "SYN_14_pack_liver_digital",
+      "pdf": "SYN_14_pack_liver_digital.pdf",
+      "answer_key": "SYN_14_pack_liver_digital.expected.json",
+      "layout": "PACK",
+      "document_kind": "digital",
+      "page_count": 1,
+      "page_kinds": [
+        "digital"
+      ],
+      "departments": [
+        "LIVER FUNCTION TEST"
+      ],
+      "test_families": [
+        "liver"
+      ],
+      "observation_count": 11,
+      "observations_per_page": {
+        "1": 11
+      },
+      "sha256": "fbb59cd0574b8dac27e936f785a58362e58719ad8e36846162a0273a12cf9035"
+    },
+    {
+      "stem": "SYN_15_pack_kidney_digital",
+      "pdf": "SYN_15_pack_kidney_digital.pdf",
+      "answer_key": "SYN_15_pack_kidney_digital.expected.json",
+      "layout": "PACK",
+      "document_kind": "digital",
+      "page_count": 1,
+      "page_kinds": [
+        "digital"
+      ],
+      "departments": [
+        "KIDNEY FUNCTION TEST"
+      ],
+      "test_families": [
+        "kidney"
+      ],
+      "observation_count": 7,
+      "observations_per_page": {
+        "1": 7
+      },
+      "sha256": "7e48c9f34b7c4e88f0df08e71e1cb2f81d0ce1cd00d524ca3ef9e1ce9218e95d"
+    },
+    {
+      "stem": "SYN_16_pack_thyroid_digital",
+      "pdf": "SYN_16_pack_thyroid_digital.pdf",
+      "answer_key": "SYN_16_pack_thyroid_digital.expected.json",
+      "layout": "PACK",
+      "document_kind": "digital",
+      "page_count": 1,
+      "page_kinds": [
+        "digital"
+      ],
+      "departments": [
+        "THYROID PROFILE"
+      ],
+      "test_families": [
+        "thyroid"
+      ],
+      "observation_count": 5,
+      "observations_per_page": {
+        "1": 5
+      },
+      "sha256": "707412dceb7b9f60366d54435a23878f08a5dd680e77776ae2550e38dc5b53db"
+    },
+    {
+      "stem": "SYN_17_pack_serology_digital",
+      "pdf": "SYN_17_pack_serology_digital.pdf",
+      "answer_key": "SYN_17_pack_serology_digital.expected.json",
+      "layout": "PACK",
+      "document_kind": "digital",
+      "page_count": 1,
+      "page_kinds": [
+        "digital"
+      ],
+      "departments": [
+        "SEROLOGY"
+      ],
+      "test_families": [
+        "serology"
+      ],
+      "observation_count": 11,
+      "observations_per_page": {
+        "1": 11
+      },
+      "sha256": "75bcb92c6a0dcc609688ee33cdb86d4944b29ecc58efd984de99126c46a89fd6"
+    },
+    {
+      "stem": "SYN_18_pack_urine_scanned",
+      "pdf": "SYN_18_pack_urine_scanned.pdf",
+      "answer_key": "SYN_18_pack_urine_scanned.expected.json",
+      "layout": "PACK",
+      "document_kind": "scanned",
+      "page_count": 1,
+      "page_kinds": [
+        "scanned"
+      ],
+      "departments": [
+        "URINE ROUTINE EXAMINATION"
+      ],
+      "test_families": [
+        "urine"
+      ],
+      "observation_count": 16,
+      "observations_per_page": {
+        "1": 16
+      },
+      "sha256": "bc69668a332929be4f0da2aec458ea68ae723491a2af07cd0fa686f7148c4866"
+    },
+    {
+      "stem": "SYN_19_pack_cbc_biochemistry_scanned",
+      "pdf": "SYN_19_pack_cbc_biochemistry_scanned.pdf",
+      "answer_key": "SYN_19_pack_cbc_biochemistry_scanned.expected.json",
+      "layout": "PACK",
+      "document_kind": "scanned",
+      "page_count": 2,
+      "page_kinds": [
+        "scanned",
+        "scanned"
+      ],
+      "departments": [
+        "COMPLETE BLOOD COUNT",
+        "BIOCHEMISTRY"
+      ],
+      "test_families": [
+        "biochemistry",
+        "hematology",
+        "kidney",
+        "lipid"
+      ],
+      "observation_count": 19,
+      "observations_per_page": {
+        "1": 14,
+        "2": 5
+      },
+      "sha256": "bc8ab47fe7d726c981603534afe09c52988d14dd8078cec1569996cd798cd2a8"
+    },
+    {
+      "stem": "SYN_20_pack_lipid_liver_mixed",
+      "pdf": "SYN_20_pack_lipid_liver_mixed.pdf",
+      "answer_key": "SYN_20_pack_lipid_liver_mixed.expected.json",
+      "layout": "PACK",
+      "document_kind": "mixed",
+      "page_count": 2,
+      "page_kinds": [
+        "digital",
+        "scanned"
+      ],
+      "departments": [
+        "LIPID PROFILE",
+        "LIVER FUNCTION TEST"
+      ],
+      "test_families": [
+        "lipid",
+        "liver"
+      ],
+      "observation_count": 17,
+      "observations_per_page": {
+        "1": 6,
+        "2": 11
+      },
+      "sha256": "f53686d44698709773693f91f5ba2650b932431b8149882125025373440ff9ba"
+    }
+  ]
+}
