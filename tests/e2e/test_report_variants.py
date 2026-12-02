@@ -216,3 +216,31 @@ def test_cli_variant_flag_reaches_the_pipeline(monkeypatch, tmp_path):
     assert seen == ["all", "hybrid"]
     with pytest.raises(SystemExit):
         cli.main([str(source), "--variant", "glossy"])
+
+
+def test_hybrid_combines_health_picture_summary_and_related_result_context(tmp_path):
+    """Hybrid keeps the Health Picture summary and explains same-profile context."""
+    rows = [
+        result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
+        result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
+        result("hb", "Haemoglobin", "14.2", "g/dL", "12 - 16", range_comparison="NORMAL"),
+    ]
+    explanations = [
+        structured("mcv"),
+        structured("rdw"),
+        structured("hb"),
+    ]
+    path = render_variant(
+        payload(rows, test_explanations=explanations),
+        tmp_path / "hybrid-context.pdf",
+        "hybrid",
+    )
+    pages = pdf_pages(path)
+    text = flat(" ".join(pages))
+
+    assert "Your health summary" in text
+    assert "Your health picture" in text
+    assert "Your results explained" in text
+    assert "Other results in this profile" in text
+    assert "RDW-SD" in text and "Haemoglobin" in text
+    assert "does not imply that the results are medically related" in text
