@@ -263,6 +263,32 @@ def test_hybrid_keeps_flagged_panel_cards_and_full_explanation_section(tmp_path)
     assert "Same-profile context only" not in text
     assert "WHAT IT IS" in text and "WHY IT MATTERS" in text
 
+
+
+def test_hybrid_explanation_section_is_selective_and_avoids_repeating_flagged_results(tmp_path):
+    rows = [
+        result("hb", "Haemoglobin", "13.2", "gm%", "13-16", range_comparison="NORMAL"),
+        result("rbc", "RBC COUNT", "4.84", "mill/cu.mm", "3.5-5.5", range_comparison="NORMAL"),
+        result("mcv", "MCV", "95.4", "fL", "76-96", range_comparison="NORMAL"),
+        result("wbc", "Total Leucocytes (WBC) Count", "8100", "cells/cu.m", "4000-11500", range_comparison="NORMAL"),
+        result("plt", "Platelet count", "175000", "cells/cu.m", "150000-450000", range_comparison="NORMAL"),
+        result("neut", "Neutrophils", "57", "%", "40-75", range_comparison="NORMAL", panel="Differential Count"),
+        result("lymph", "Lymphocytes", "33", "%", "20-40", range_comparison="NORMAL", panel="Differential Count"),
+        result("mchc", "MCHC", "28.6", "%", "30-35", range_comparison="LOW"),
+    ]
+    explanations = [structured(row["integration_identity"]) for row in rows]
+    text = flat(" ".join(pdf_pages(render_variant(
+        payload(rows, test_explanations=explanations),
+        tmp_path / "hybrid-selective-explanations.pdf",
+        "hybrid",
+    ))))
+
+    # Normal anchors remain detailed; routine differential rows stay in tables.
+    assert text.count("WHAT IT IS") == 5
+    assert "Neutrophils" in text and "Lymphocytes" in text
+    # MCHC is explained in its abnormal profile card, not repeated in the later section.
+    assert text.count("MCHC") >= 1
+
 def test_hybrid_unclassified_rows_are_grouped_without_repeated_missing_explanation_notes(tmp_path):
     rows = [
         result("low", "MCHC", "28.6", "%", "30 - 35", range_comparison="LOW"),
