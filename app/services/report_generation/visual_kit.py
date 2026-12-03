@@ -117,13 +117,12 @@ def text(value: Any, fallback: str = "") -> str:
 
 
 def cited(value: str, sources: list[dict[str, Any]]) -> str:
-    """Escaped explanation text whose [n] markers link to cited sources.
-
-    Some upstream PDF/OCR text contains a black-square placeholder where a
-    hyphen should be. Normalize that display-only artifact in explanations;
-    source laboratory names and result values are not changed.
-    """
-    display = str(value or "").replace("\u25a0", "-")
+    """Normalize unsupported dash glyphs in generated explanation text before PDF rendering."""
+    display = str(value or "").translate(str.maketrans({
+        "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-",
+        "\u2014": "-", "\u2015": "-", "\u2212": "-", "\u25a0": "-",
+        "\ufffd": "-",
+    })).replace("\u00ad", "")
     return _link_citations(text(display), sources)
 
 
