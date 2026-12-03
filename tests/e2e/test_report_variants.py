@@ -95,7 +95,7 @@ def test_uncited_and_blocked_explanations_never_render(tmp_path, variant):
     assert "YOUR RESULT" not in text and "ONE LINER" not in text and "MAY INDICATE" not in text
 
 
-@pytest.mark.parametrize("variant", ("clinic", "vivid"))
+@pytest.mark.parametrize("variant", ("clinic", "vivid", "hybrid"))
 def test_panel_intro_needs_sources_else_static_fallback(tmp_path, variant):
     """FR-EXP-02: a cited intro is shown; an uncited one falls back to the static intro."""
     cited = {"Complete Blood Count": {"text": "GROUNDED INTRO about blood [1].", "sources": [{"title": "CBC", "url": URL}]}}
