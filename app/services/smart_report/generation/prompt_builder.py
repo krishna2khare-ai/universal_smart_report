@@ -213,41 +213,40 @@ def _result_guidance(comparison: str) -> dict[str, str]:
         direction = comparison.lower()
         return {
             "your_result": (
-                f"2-3 short sentences: explain what this {direction} result means for this test. "
+                f"Explain what this {direction} comparison means for this test in 2-3 short sentences. "
                 "Do not repeat numbers or diagnose."
             ),
-            "why_reassuring": "Leave empty: this result is outside the lab's interval.",
+            "why_reassuring": "Leave empty because this result is outside the laboratory interval.",
             "how_it_may_affect_you": (
-                "1-3 short sentences: explain possible effects on the body function measured by this test, "
-                "only when the supplied sources explicitly support them. Otherwise leave empty."
+                "Explain possible effects on the body function measured by this test in 1-3 short sentences, "
+                "only when supplied sources explicitly support them. Otherwise leave empty."
             ),
             "may_indicate": (
-                f'["up to 6 concise, source-supported possible causes or associations for a {direction} result; '
-                'keep each item specific to this direction"]'
+                f"Include up to 6 concise possible causes or associations for a {direction} result only. "
+                "Keep every item specific to this direction and supported by the supplied sources."
             ),
-            "if_abnormal": "[] (leave empty: this result is already outside the lab's interval)",
+            "if_abnormal": "Leave empty because this result is already outside the laboratory interval.",
         }
     if comparison == "NORMAL":
         return {
-            "your_result": "Leave empty. The report automatically prints the exact value and laboratory comparison.",
+            "your_result": "Leave empty. The report prints the exact value and laboratory comparison.",
             "why_reassuring": (
-                "1-2 short sentences: explain what being within the lab's interval is reassuring about "
-                "for this specific measurement. Do not imply that it rules out disease."
+                "Explain what being within the laboratory interval is reassuring about for this specific "
+                "measurement. Do not imply that it rules out disease."
             ),
-            "how_it_may_affect_you": "Leave empty: do not describe effects of an abnormal result as if they apply to the reader.",
-            "may_indicate": "[] (leave empty for a result within the lab's interval)",
+            "how_it_may_affect_you": "Leave empty; do not describe abnormal effects as if they apply to the reader.",
+            "may_indicate": "Leave empty for a result within the laboratory interval.",
             "if_abnormal": (
-                '["LOW: source-supported possibilities for a low result", '
-                '"HIGH: source-supported possibilities for a high result"] '
-                "Include only directions covered by the supplied sources. Label every item LOW or HIGH."
+                "Describe possible LOW and HIGH findings separately. Include only directions supported by "
+                "the supplied sources. Begin every list item with LOW: or HIGH:."
             ),
         }
     return {
-        "your_result": "Leave empty. The report prints the supplied value and expected description without classifying it.",
+        "your_result": "Leave empty; the report prints the supplied value and expected description.",
         "why_reassuring": "Leave empty unless the source explicitly explains the supplied qualitative result as expected.",
-        "how_it_may_affect_you": "Leave empty: the result has not been classified high or low.",
-        "may_indicate": "[]",
-        "if_abnormal": "[] (leave empty: the result was not compared with a numeric interval)",
+        "how_it_may_affect_you": "Leave empty because this result has not been classified high or low.",
+        "may_indicate": "Leave empty.",
+        "if_abnormal": "Leave empty because the result was not compared with a numeric interval.",
     }
 
 
@@ -257,9 +256,8 @@ def build_explanation_prompt(
 ) -> str:
     """Report-path prompt for one observation.
 
-    Facts carry only test identity and the printed result: names, specimen,
-    value, unit, laboratory reference range and validated comparison.
-    Patient identifiers are never passed in.
+    Facts carry only test identity and printed result data. Patient identifiers
+    are never passed in.
     """
     def fact(key: str, fallback: str = "Not supplied") -> str:
         value = facts.get(key)
@@ -279,18 +277,30 @@ Compared with the lab's range: {_COMPARISON_WORDS.get(comparison, "not compared"
 SOURCES
 {_sources_block(retrieved_chunks)}
 
-Reply with this JSON object. Every sentence and list item ends with a citation from [1] to [{count}].
+Reply with this valid JSON object. Every sentence and list item ends with a citation from [1] to [{count}].
 {{
-  "one_liner": "1 sentence, 20 words or fewer: what this test checks, in plain words",
-  "what_it_is": "2-3 short sentences: what is measured, what the measured component does in the body, and relevant context supported by the source",
-  "why_it_matters": "2-3 short sentences: why the test is used, what conditions or changes it helps assess or monitor, and related tests only when the source says so",
-  "your_result": "{guidance["your_result"]}",
-  "why_reassuring": "{guidance["why_reassuring"]}",
-  "how_it_may_affect_you": "{guidance["how_it_may_affect_you"]}",
-  "may_indicate": {guidance["may_indicate"]},
-  "if_abnormal": {guidance["if_abnormal"]},
-  "talk_to_doctor": "At most 1 specific sentence about a source-supported limitation, related test, or follow-up consideration. Otherwise leave empty; never add generic questions."
-}}""".strip()
+  "one_liner": "",
+  "what_it_is": "",
+  "why_it_matters": "",
+  "your_result": "",
+  "why_reassuring": "",
+  "how_it_may_affect_you": "",
+  "may_indicate": [],
+  "if_abnormal": [],
+  "talk_to_doctor": ""
+}}
+
+FIELD-SPECIFIC GUIDANCE
+- one_liner: one sentence, 20 words or fewer, describing what the test checks.
+- what_it_is: 2-3 short sentences explaining what is measured and what it does in the body.
+- why_it_matters: 2-3 short sentences explaining why the test is used and what it helps assess.
+- your_result: {guidance["your_result"]}
+- why_reassuring: {guidance["why_reassuring"]}
+- how_it_may_affect_you: {guidance["how_it_may_affect_you"]}
+- may_indicate: {guidance["may_indicate"]}
+- if_abnormal: {guidance["if_abnormal"]}
+- talk_to_doctor: at most one specific, source-supported limitation or follow-up consideration. Otherwise leave empty.
+""".strip()
 
 
 def build_panel_intro_prompt(panel: str, retrieved_chunks: list[Mapping[str, Any]]) -> str:
