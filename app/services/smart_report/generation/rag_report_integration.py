@@ -3,9 +3,9 @@
 Production path of generate-from-file (FR-RAG-01, FR-EXP-01, FR-EXP-02):
 observation -> ``retrieve_for_observation`` (hybrid + relevance check)
 -> no relevant knowledge: EXPLANATION_UNAVAILABLE, no LLM call (FR-RAG-08)
--> one LLM call with test facts and the top 2 trimmed chunks, never patient
-   identifiers (BR-SR-08); the answer is JSON sections; malformed JSON gets one
-   retry, then EXPLANATION_UNAVAILABLE
+-> one LLM call with test facts and up to four complementary, trimmed
+   test-specific source sections (definition, purpose, result meaning, context),
+   never patient identifiers (BR-SR-08); malformed JSON gets one retry
 -> citations must map to supplied chunks or the output is discarded (FR-RAG-09);
    uncited statements are dropped section by section
 -> safety rules over every section; a violation withholds the record (FR-RAG-10).
