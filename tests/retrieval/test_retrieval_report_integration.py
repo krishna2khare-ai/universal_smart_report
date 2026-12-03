@@ -58,8 +58,11 @@ PLATELETCRIT = result("obs-pct", "PCT", "Plateletcrit", "BLOOD", "0.31", "%", "0
 
 def answer(**fields) -> str:
     """A JSON explanation answer; unspecified sections stay empty."""
-    base = {"one_liner": "", "what_it_is": "", "why_it_matters": "", "your_result": "",
-            "may_indicate": [], "talk_to_doctor": ""}
+    base = {
+        "one_liner": "", "what_it_is": "", "why_it_matters": "", "your_result": "",
+        "why_reassuring": "", "how_it_may_affect_you": "",
+        "may_indicate": [], "if_abnormal": [], "talk_to_doctor": "",
+    }
     return json.dumps({**base, **fields})
 
 
@@ -382,6 +385,7 @@ def test_explained_record_has_one_liner_sections_and_joined_legacy_text():
         what_it_is="Hemoglobin is a protein in red blood cells [1].",
         why_it_matters="It shows if your blood carries enough oxygen [1].",
         your_result="A low level may mean anemia (too few healthy red cells) [2].",
+        how_it_may_affect_you="A marked reduction can lower oxygen delivery to tissues [2].",
         may_indicate=["Anemia (too few healthy red cells) [2]"],
         talk_to_doctor="Ask your doctor if more tests are needed [2].",
     ))
@@ -391,12 +395,17 @@ def test_explained_record_has_one_liner_sections_and_joined_legacy_text():
     assert record["explanation_status"] == "EXPLAINED"
     assert record["one_liner"] == "Hemoglobin carries oxygen in your blood [1]."
     sections = record["sections"]
-    assert list(sections) == ["what_it_is", "your_result", "why_it_matters", "may_indicate", "talk_to_doctor"]
+    assert list(sections) == [
+        "what_it_is", "your_result", "why_it_matters", "why_reassuring",
+        "how_it_may_affect_you", "may_indicate", "if_abnormal", "talk_to_doctor",
+    ]
     # The result restatement comes from the lab report, then the cited LLM sentence.
     assert sections["your_result"].startswith(
         "Your result is 11.2 g/dL. The lab's normal range is 13.0-17.0 g/dL. Your result is below this range.")
     assert sections["your_result"].endswith("[2].")
     assert sections["may_indicate"] == ["Anemia (too few healthy red cells) [2]"]
+    assert sections["how_it_may_affect_you"] == "A marked reduction can lower oxygen delivery to tissues [2]."
+    assert sections["if_abnormal"] == []
     assert record["explanation"].splitlines()[0] == record["one_liner"]
     assert "What it measures: Hemoglobin is a protein in red blood cells [1]." in record["explanation"]
     assert "- Anemia (too few healthy red cells) [2]" in record["explanation"]
@@ -420,14 +429,59 @@ def test_uncited_statements_are_dropped_section_by_section():
     assert record["one_liner"] == "Hemoglobin is a protein [1]."
 
 
-def test_may_indicate_is_empty_for_a_normal_result():
-    llm = StubLLM(answer(what_it_is="Hemoglobin carries oxygen [1].", may_indicate=["Anemia [2]"]))
+def test_normal_result_explains_reassurance_and_separates_both_abnormal_directions():
+    llm = StubLLM(answer(
+        what_it_is="Hemoglobin is the oxygen-carrying protein in red blood cells [1].",
+        why_reassuring="A value within the laboratory interval is reassuring about this measure [1].",
+        how_it_may_affect_you="This low value may affect oxygen delivery [1].",
+        may_indicate=["Anemia [1]"],
+        if_abnormal=[
+            "LOW: Low levels may occur with iron deficiency or blood loss [1].",
+            "HIGH: High levels may occur with dehydration or long-term low oxygen [1].",
+            "Another possible explanation without a direction label [1].",
+        ],
+    ))
 
-    record = explanations_by_identity(attach_rag_explanations(payload(HEMOGLOBIN), retrieve=retriever(), llm=llm))["obs-hb"]
+    record = explanations_by_identity(
+        attach_rag_explanations(payload(HEMOGLOBIN), retrieve=retriever(), llm=llm)
+    )["obs-hb"]
 
     assert record["explanation_status"] == "EXPLAINED"
     assert record["sections"]["may_indicate"] == []
-    assert "Your result is within this range." in record["sections"]["your_result"]
+    assert record["sections"]["how_it_may_affect_you"] == ""
+    assert record["sections"]["why_reassuring"] == (
+        "A value within the laboratory interval is reassuring about this measure [1]."
+    )
+    assert record["sections"]["if_abnormal"] == [
+        "LOW: Low levels may occur with iron deficiency or blood loss [1].",
+        "HIGH: High levels may occur with dehydration or long-term low oxygen [1].",
+    ]
+    assert "why_reassuring" in llm.prompts[0]
+    assert "LOW" in llm.prompts[0] and "HIGH" in llm.prompts[0]
+
+
+def test_abnormal_result_keeps_only_the_observed_direction_and_explains_possible_effects():
+    llm = StubLLM(answer(
+        what_it_is="Hemoglobin carries oxygen in red blood cells [1].",
+        why_reassuring="This result is reassuring [1].",
+        how_it_may_affect_you="A low level can reduce oxygen delivery to body tissues [1].",
+        may_indicate=["Low levels may occur with iron deficiency [1]."],
+        if_abnormal=["HIGH: High levels may occur with dehydration [1]."],
+    ))
+
+    record = explanations_by_identity(
+        attach_rag_explanations(payload(LOW_HB), retrieve=retriever(), llm=llm)
+    )["obs-low"]
+
+    assert record["explanation_status"] == "EXPLAINED"
+    assert record["sections"]["why_reassuring"] == ""
+    assert record["sections"]["how_it_may_affect_you"] == (
+        "A low level can reduce oxygen delivery to body tissues [1]."
+    )
+    assert record["sections"]["may_indicate"] == [
+        "Low levels may occur with iron deficiency [1]."
+    ]
+    assert record["sections"]["if_abnormal"] == []
 
 
 def test_malformed_json_gets_one_retry_then_unavailable():
