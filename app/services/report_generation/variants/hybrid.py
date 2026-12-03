@@ -1,8 +1,8 @@
 """Hybrid Smart Report: dashboard + Health Picture summary/explanations + clinic result detail.
 
 All medical values, statuses and explanation content are sourced from the shared
-report view. Related-result context is limited to other extracted observations
-in the same laboratory profile; it is not presented as a clinical association.
+report view. Explanation cards omit repetitive profile lists and include only
+knowledge-backed explanatory text.
 """
 from __future__ import annotations
 
