@@ -28,7 +28,7 @@ EXPLANATION_KEYS = ("one_liner", *SECTION_KEYS)
 PANEL_INTRO_KEYS = ("intro",)
 
 ONE_LINER_MAX_WORDS = 25  # spec: about 20 words
-MAY_INDICATE_MAX_ITEMS = 4
+MAY_INDICATE_MAX_ITEMS = 6
 DIRECTIONAL = frozenset({"LOW", "HIGH"})
 
 # Labels of the joined legacy ``explanation`` text. The first four are the
