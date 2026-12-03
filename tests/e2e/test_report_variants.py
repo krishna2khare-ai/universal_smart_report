@@ -275,3 +275,23 @@ def test_explanation_typography_and_sources_are_cleaned_for_display():
     assert "■" not in markup
     assert "[1], [2]" in footer
     assert footer.count("RBC Indices") == 1
+
+def test_explanation_prompt_requests_full_source_sections_and_directional_detail():
+    from app.services.smart_report.generation.prompt_builder import build_explanation_prompt
+
+    chunks = [
+        {"title": "White Blood Count (WBC)", "section_title": "What is it?", "content": "Measures white blood cells."},
+        {"title": "White Blood Count (WBC)", "section_title": "What is it used for?", "content": "Used to assess high and low WBC disorders."},
+        {"title": "White Blood Count (WBC)", "section_title": "What do the results mean?", "content": "High and low result causes."},
+        {"title": "White Blood Count (WBC)", "section_title": "Anything else", "content": "Consider blood differential."},
+    ]
+    prompt = build_explanation_prompt(
+        {"normalized_test_name": "White blood cell count", "original_test_name": "WBC",
+         "value": "12000", "unit": "cells/uL", "reference_range": "4000-11000",
+         "comparison": "HIGH"},
+        chunks,
+    )
+    assert "What is it used for?" in prompt
+    assert "What do the results mean?" in prompt
+    assert "up to 6 concise items" in prompt
+    assert "generic questions" in prompt
