@@ -18,7 +18,6 @@ from app.services.report_generation.report_view import build_report_view
 
 VARIANT = "hybrid"
 ACCENT = clinic.ACCENT
-WIDTH = kit.CONTENT_WIDTH
 BODY_TOP = clinic.BODY_TOP
 
 
