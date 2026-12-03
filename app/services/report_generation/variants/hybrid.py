@@ -21,6 +21,30 @@ ACCENT = clinic.ACCENT
 WIDTH = kit.CONTENT_WIDTH
 BODY_TOP = clinic.BODY_TOP
 
+# Normal results that provide useful whole-panel context. Differential
+# percentages/counts stay in their compact profile table rather than receiving
+# another full explanation card.
+CORE_ANCHORS = {
+    "hemoglobin",
+    "haemoglobin",
+    "red blood cell count",
+    "rbc count",
+    "mean corpuscular volume",
+    "mcv",
+    "white blood cell count",
+    "wbc",
+    "platelet count",
+}
+
+
+def _is_core_anchor(row: dict[str, Any]) -> bool:
+    names = {
+        str(row.get("test_name") or "").strip().casefold(),
+        str(row.get("normalized_test_name") or "").strip().casefold(),
+        str(kit.display_name(row) or "").strip().casefold(),
+    }
+    return bool(names & CORE_ANCHORS)
+
 
 def _painter(view: dict[str, Any]):
     fields = kit.header_fields(view)
@@ -34,12 +58,14 @@ def _painter(view: dict[str, Any]):
 
 
 def _explained_cards(view: dict[str, Any], styles) -> list:
-    """Health Picture explanation cards without repetitive same-profile lists."""
+    """Detailed cards for normal anchor metrics only; abnormal results are already detailed in profile cards."""
     rows = [
         row
         for panel in view["panels"]
         for row in panel["rows"]
         if row["explanation"]["state"] == "EXPLAINED"
+        and row["status"] == "NORMAL"
+        and _is_core_anchor(row)
     ]
     rows.sort(key=lambda row: kit.STATUS_ORDER.index(row["status"]))
 
