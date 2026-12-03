@@ -54,9 +54,9 @@ KNOWLEDGE_STATUS_BASIS = "OWNER_POLICY_2026_12_01_ALL_CHROMA_CHUNKS_APPROVED"
 
 _SECTION_PRIORITY = (
     (re.compile(r"^\s*what (?:is|are) (?:a|an|the)?", re.IGNORECASE), 0),
-    (re.compile(r"used for|why do i need", re.IGNORECASE), 1),
-    (re.compile(r"what do the results mean", re.IGNORECASE), 2),
-    (re.compile(r"anything else", re.IGNORECASE), 3),
+    (re.compile(r"used for|why (?:is|do|would)|purpose", re.IGNORECASE), 1),
+    (re.compile(r"what do the results mean|high (?:or|and) low|results? (?:may )?mean", re.IGNORECASE), 2),
+    (re.compile(r"anything else|other (?:information|considerations)|limitations?", re.IGNORECASE), 3),
 )
 
 Embedder = Callable[[str], list[float]]
@@ -168,7 +168,7 @@ def _topic_documents(
 
 def _select(accepted: list[tuple[CorpusChunk, RelevanceVerdict, dict]], max_test_chunks: int,
             max_panel_chunks: int) -> list[dict[str, Any]]:
-    """Select complementary source sections: definition, use, result meaning, then context."""
+    """Select complementary test-specific source sections: definition, purpose, result meaning, then limitations/context."""
     def order(item):
         chunk, verdict, record = item
         return (section_priority(chunk.section_title), -record["similarity"])
