@@ -433,6 +433,7 @@ def test_normal_result_explains_reassurance_and_separates_both_abnormal_directio
     llm = StubLLM(answer(
         what_it_is="Hemoglobin is the oxygen-carrying protein in red blood cells [1].",
         why_reassuring="A value within the laboratory interval is reassuring about this measure [1].",
+        how_it_may_affect_you="This low value may affect oxygen delivery [1].",
         may_indicate=["Anemia [1]"],
         if_abnormal=[
             "LOW: Low levels may occur with iron deficiency or blood loss [1].",
@@ -446,6 +447,7 @@ def test_normal_result_explains_reassurance_and_separates_both_abnormal_directio
 
     assert record["explanation_status"] == "EXPLAINED"
     assert record["sections"]["may_indicate"] == []
+    assert record["sections"]["how_it_may_affect_you"] == ""
     assert record["sections"]["why_reassuring"] == (
         "A value within the laboratory interval is reassuring about this measure [1]."
     )
@@ -460,6 +462,7 @@ def test_normal_result_explains_reassurance_and_separates_both_abnormal_directio
 def test_abnormal_result_keeps_only_the_observed_direction_and_explains_possible_effects():
     llm = StubLLM(answer(
         what_it_is="Hemoglobin carries oxygen in red blood cells [1].",
+        why_reassuring="This result is reassuring [1].",
         how_it_may_affect_you="A low level can reduce oxygen delivery to body tissues [1].",
         may_indicate=["Low levels may occur with iron deficiency [1]."],
         if_abnormal=["HIGH: High levels may occur with dehydration [1]."],
@@ -470,6 +473,7 @@ def test_abnormal_result_keeps_only_the_observed_direction_and_explains_possible
     )["obs-low"]
 
     assert record["explanation_status"] == "EXPLAINED"
+    assert record["sections"]["why_reassuring"] == ""
     assert record["sections"]["how_it_may_affect_you"] == (
         "A low level can reduce oxygen delivery to body tissues [1]."
     )
