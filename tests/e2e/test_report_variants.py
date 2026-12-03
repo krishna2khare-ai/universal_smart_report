@@ -268,11 +268,12 @@ def test_explanation_typography_and_sources_are_cleaned_for_display():
         {"reference": "[1]", "title": "RBC Indices", "publisher": "NIH", "url": URL},
         {"reference": "[2]", "title": "RBC Indices", "publisher": "NIH", "url": URL},
     ]
-    markup = visual_kit.cited("oxygen■carrying protein [1][2]", sources)
+    markup = visual_kit.cited("oxygen\u2011carrying protein; bone\u2011marrow [1][2]", sources)
     footer = visual_kit.sources_markup(sources)
 
     assert "oxygen-carrying protein" in markup
-    assert "■" not in markup
+    assert "bone-marrow" in markup
+    assert "\u2011" not in markup
     assert "[1], [2]" in footer
     assert footer.count("RBC Indices") == 1
 
