@@ -218,8 +218,8 @@ def test_cli_variant_flag_reaches_the_pipeline(monkeypatch, tmp_path):
         cli.main([str(source), "--variant", "glossy"])
 
 
-def test_hybrid_combines_health_picture_summary_and_related_result_context(tmp_path):
-    """Hybrid keeps the Health Picture summary and explains same-profile context."""
+def test_hybrid_combines_health_picture_summary_and_explanation_cards(tmp_path):
+    """Hybrid keeps the Health Picture summary and omits repetitive profile lists."""
     rows = [
         result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
         result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
@@ -241,6 +241,23 @@ def test_hybrid_combines_health_picture_summary_and_related_result_context(tmp_p
     assert "Your health summary" in text
     assert "Your health picture" in text
     assert "Your results explained" in text
-    assert "Other results in this profile" in text
+    assert "Other results in this profile" not in text
+    assert "Same-profile context only" not in text
     assert "RDW-SD" in text and "Haemoglobin" in text
-    assert "does not imply that the results are medically related" in text
+
+def test_hybrid_explanations_omit_profile_lists_and_keep_heading_with_first_card(tmp_path):
+    rows = [
+        result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
+        result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
+    ]
+    explanations = [structured("mcv"), structured("rdw")]
+    path = render_variant(payload(rows, test_explanations=explanations), tmp_path / "hybrid-no-profile-list.pdf", "hybrid")
+    pages = pdf_pages(path)
+    text = flat(" ".join(pages))
+
+    assert "Your results explained" in text
+    assert "Other results in this profile" not in text
+    assert "Same-profile context only" not in text
+    assert "WHAT IT IS" in text and "WHY IT MATTERS" in text
+    heading_page = next(page for page in pages if "Your results explained" in page)
+    assert "Mean Corpuscular Volume" in heading_page
