@@ -162,14 +162,21 @@ def _source_view(source: dict[str, Any], index: int) -> dict[str, Any]:
 
 
 # FR-EXP-01 structured sections, in reading order.
-SECTION_KEYS = ("what_it_is", "your_result", "why_it_matters", "may_indicate", "talk_to_doctor")
+SECTION_KEYS = (
+    "what_it_is", "your_result", "why_it_matters", "why_reassuring",
+    "how_it_may_affect_you", "may_indicate", "if_abnormal", "talk_to_doctor",
+)
+_LIST_SECTION_KEYS = frozenset({"may_indicate", "if_abnormal"})
 # Labels the classic renderer already recognises, used only when a record has
 # sections but no legacy `explanation` text.
 _LEGACY_SECTION_LABELS = {
     "what_it_is": "What it measures",
     "your_result": "Understanding your result",
     "why_it_matters": "Why it matters",
-    "may_indicate": "Why it matters",
+    "why_reassuring": "Why this is reassuring",
+    "how_it_may_affect_you": "How it may affect your body",
+    "may_indicate": "Possible reasons for this result",
+    "if_abnormal": "If this result were outside range",
     "talk_to_doctor": "What to discuss next",
 }
 
@@ -181,7 +188,7 @@ def _sections_view(raw: Any) -> dict[str, Any] | None:
     sections: dict[str, Any] = {}
     for key in SECTION_KEYS:
         value = raw.get(key)
-        if key == "may_indicate":
+        if key in _LIST_SECTION_KEYS:
             items = value if isinstance(value, list) else [value]
             sections[key] = [str(item).strip() for item in items if isinstance(item, str) and item.strip()]
         else:
@@ -194,8 +201,11 @@ def _joined_sections(sections: dict[str, Any]) -> str:
     for key in SECTION_KEYS:
         value = sections.get(key)
         if value:
-            body = "; ".join(value) if isinstance(value, list) else value
-            lines.append(f"{_LEGACY_SECTION_LABELS[key]}: {body}")
+            if key in _LIST_SECTION_KEYS:
+                lines.append(f"{_LEGACY_SECTION_LABELS[key]}:")
+                lines.extend(f"- {item}" for item in value)
+            else:
+                lines.append(f"{_LEGACY_SECTION_LABELS[key]}: {value}")
     return "\n".join(lines)
 
 

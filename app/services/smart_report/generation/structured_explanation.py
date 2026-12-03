@@ -2,10 +2,13 @@
 
 One raw LLM answer becomes validated sections:
 parse (JSON; the older headed-text format is still read) -> keep only cited
-statements -> word limits. The caller (``rag_report_integration``) checks that
-citations exist in the supplied sources and runs the safety rules on every
-section. ``your_result`` starts with a sentence built from the laboratory's own
-printed facts (BR-SR-02/03), never from the LLM.
+statements -> enforce comparison-specific sections. The caller checks that
+citations exist in supplied sources and runs safety rules on every section.
+The laboratory's printed result statement is prepended to your_result; the
+LLM cannot change the printed value, unit or reference interval. Normal results
+may include reassurance and separately labelled low/high possibilities.
+Abnormal results may include possible body effects and causes for the observed
+direction only.
 """
 from __future__ import annotations
 
@@ -22,8 +25,15 @@ from app.services.smart_report.generation.grounding import (
     split_sentences,
 )
 
-SECTION_KEYS = ("what_it_is", "your_result", "why_it_matters", "may_indicate", "talk_to_doctor")
-TEXT_SECTION_KEYS = ("what_it_is", "your_result", "why_it_matters", "talk_to_doctor")
+SECTION_KEYS = (
+    "what_it_is", "your_result", "why_it_matters", "why_reassuring",
+    "how_it_may_affect_you", "may_indicate", "if_abnormal", "talk_to_doctor",
+)
+TEXT_SECTION_KEYS = (
+    "what_it_is", "your_result", "why_it_matters", "why_reassuring",
+    "how_it_may_affect_you", "talk_to_doctor",
+)
+LIST_SECTION_KEYS = frozenset({"may_indicate", "if_abnormal"})
 EXPLANATION_KEYS = ("one_liner", *SECTION_KEYS)
 PANEL_INTRO_KEYS = ("intro",)
 
@@ -37,7 +47,10 @@ EXPLANATION_LABELS = {
     "what_it_is": "What it measures",
     "your_result": "Understanding your result",
     "why_it_matters": "Why it matters",
-    "may_indicate": "What it may indicate",
+    "why_reassuring": "Why this is reassuring",
+    "how_it_may_affect_you": "How it may affect your body",
+    "may_indicate": "Possible reasons for this result",
+    "if_abnormal": "If this result were outside range",
     "talk_to_doctor": "What to discuss next",
 }
 
@@ -56,7 +69,7 @@ class ParsedAnswer:
 
 
 def empty_sections() -> dict[str, Any]:
-    return {key: [] if key == "may_indicate" else "" for key in SECTION_KEYS}
+    return {key: [] if key in LIST_SECTION_KEYS else "" for key in SECTION_KEYS}
 
 
 # ---------------------------------------------------------------------------
@@ -79,6 +92,12 @@ _HEADING_KEYS = {
     "what it may indicate": "may_indicate",
     "may indicate": "may_indicate",
     "what high or low results may indicate": "may_indicate",
+    "why this is reassuring": "why_reassuring",
+    "why your result is reassuring": "why_reassuring",
+    "how it may affect you": "how_it_may_affect_you",
+    "how it may affect your body": "how_it_may_affect_you",
+    "if this result were outside range": "if_abnormal",
+    "what if the result were abnormal": "if_abnormal",
     "what to discuss next": "talk_to_doctor",
     "talk to your doctor": "talk_to_doctor",
     "limitations": "talk_to_doctor",
@@ -121,7 +140,7 @@ def _headed_fields(raw: str) -> dict[str, Any] | None:
         return None
     parsed: dict[str, Any] = {}
     for key, lines in fields.items():
-        if key == "may_indicate":
+        if key in LIST_SECTION_KEYS:
             parsed[key] = [_BULLET.sub("", line) for line in lines]
         else:
             parsed[key] = " ".join(_BULLET.sub("", line) for line in lines)
@@ -178,11 +197,11 @@ class GroundedSections:
 
 
 def ground_sections(fields: Mapping[str, Any], *, comparison: str) -> GroundedSections:
-    """Keep only cited statements in every section (unsupported parts stay empty).
+    """Keep cited text only in sections appropriate to the validated comparison.
 
-    ``may_indicate`` is kept only for a LOW or HIGH result: listing what an
-    abnormal value may mean next to a normal or unclassified one would worry
-    the reader without cause.
+    Normal results may describe low/high possibilities only in the explicitly
+    labelled if_abnormal section. Causes for a current abnormal result remain
+    restricted to the direction actually observed.
     """
     raw_parts: list[str] = []
     sections = empty_sections()
@@ -191,31 +210,58 @@ def ground_sections(fields: Mapping[str, Any], *, comparison: str) -> GroundedSe
     for key in TEXT_SECTION_KEYS:
         text = normalize_citations(_as_text(fields.get(key)))
         raw_parts.append(text)
+        direction_allowed = (
+            key not in {"why_reassuring", "how_it_may_affect_you"}
+            or (key == "why_reassuring" and comparison == "NORMAL")
+            or (key == "how_it_may_affect_you" and comparison in DIRECTIONAL)
+        )
+        if not direction_allowed:
+            sections[key] = ""
+            dropped += len(split_sentences(text))
+            continue
         sections[key], removed = cited_statements(text)
         dropped += removed
 
-    items = [normalize_citations(item) for item in _as_items(fields.get("may_indicate"))]
-    raw_parts.extend(items)
-    if comparison in DIRECTIONAL:
+    for key in LIST_SECTION_KEYS:
+        items = [normalize_citations(item) for item in _as_items(fields.get(key))]
+        raw_parts.extend(items)
+        allowed = (
+            comparison in DIRECTIONAL if key == "may_indicate"
+            else comparison == "NORMAL"
+        )
+        if not allowed:
+            dropped += len(items)
+            continue
+
         kept = [item for item in items if cited_references(item)]
         dropped += len(items) - len(kept)
-        sections["may_indicate"] = kept[:MAY_INDICATE_MAX_ITEMS]
-    else:
-        dropped += len(items)
+        if key == "if_abnormal":
+            # Normal results may mention possible causes only with explicit direction labels.
+            labelled = [
+                item for item in kept
+                if re.match(r"^\s*(?:LOW|HIGH)\s*:", item, re.IGNORECASE)
+            ]
+            dropped += len(kept) - len(labelled)
+            kept = labelled
+        sections[key] = kept[:MAY_INDICATE_MAX_ITEMS]
 
     one_liner = normalize_citations(_as_text(fields.get("one_liner")))
     raw_parts.append(one_liner)
     one_liner, removed = cited_statements(one_liner)
     dropped += removed
     if not one_liner or _words(one_liner) > ONE_LINER_MAX_WORDS:
-        # Fall back to the first (cited) sentence of what_it_is when it is short.
         first = (split_sentences(sections["what_it_is"]) or [""])[0]
         one_liner = first if first and _words(first) <= ONE_LINER_MAX_WORDS else ""
 
-    grounded = GroundedSections(one_liner, sections, "\n".join(part for part in raw_parts if part),
-                                dropped_statements=dropped)
+    grounded = GroundedSections(
+        one_liner, sections, "\n".join(part for part in raw_parts if part),
+        dropped_statements=dropped,
+    )
     grounded.cited = cited_references(one_liner) | {
-        number for key in SECTION_KEYS for part in _section_parts(sections[key]) for number in cited_references(part)
+        number
+        for key in SECTION_KEYS
+        for part in _section_parts(sections[key])
+        for number in cited_references(part)
     }
     return grounded
 
@@ -284,7 +330,7 @@ def join_sections(one_liner: str, sections: Mapping[str, Any]) -> str:
     lines = [one_liner] if one_liner else []
     for key in SECTION_KEYS:
         value = sections[key]
-        if key == "may_indicate":
+        if key in LIST_SECTION_KEYS:
             if value:
                 lines.append(f"{EXPLANATION_LABELS[key]}:")
                 lines.extend(f"- {item}" for item in value)

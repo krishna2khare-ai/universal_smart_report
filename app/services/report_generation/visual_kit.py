@@ -74,8 +74,11 @@ SECTION_META = (
     ("what_it_is", "What it is", "info"),
     ("your_result", "Your result", "target"),
     ("why_it_matters", "Why it matters", "star"),
-    ("may_indicate", "What it may point to (possibilities, not a diagnosis)", "magnifier"),
-    ("talk_to_doctor", "Talk to your doctor", "chat"),
+    ("why_reassuring", "Why this is reassuring", "star"),
+    ("how_it_may_affect_you", "How it may affect your body", "info"),
+    ("may_indicate", "Possible reasons for this result (not a diagnosis)", "magnifier"),
+    ("if_abnormal", "If this result were outside range", "magnifier"),
+    ("talk_to_doctor", "What to discuss next", "chat"),
 )
 
 UNEXPLAINED_NOTES = {

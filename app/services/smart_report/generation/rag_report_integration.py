@@ -110,8 +110,8 @@ LLM_MAX_ATTEMPTS = 6
 LLM_BACKOFF_SECONDS = (5.0, 10.0, 20.0, 30.0, 45.0)
 # gpt-oss spends part of the budget on hidden reasoning; JSON sections need >= 900 (CEO).
 LLM_MAX_TOKENS = 1000
-# Four complementary sections per test: definition, purpose, result meaning and context.
-PROMPT_CHUNKS = 4
+# Keep the per-test prompt focused and preserve the established two-source limit.
+PROMPT_CHUNKS = 2
 RETRY_NOTE = (
     "\n\nYour previous answer was not a valid JSON object with the keys above. "
     "Reply with the JSON object only."
