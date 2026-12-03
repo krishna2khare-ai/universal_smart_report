@@ -138,10 +138,10 @@ Do not use outside knowledge. If the sources do not cover a part, leave it empty
 
 How to write:
 - Short sentences of 15 words or fewer. Use enough sentences to explain the test clearly.
-- For NORMAL numeric results, explain why being within this laboratory's interval is reassuring for this measure, without implying that it rules out disease.
-- For NORMAL results, use if_abnormal for separately labelled LOW and HIGH possibilities, only when the supplied sources support each direction.
-- For HIGH/LOW results, explain how the measured change may affect the relevant body function when sources support this.
-- For HIGH/LOW results, use may_indicate for possible causes or associations in the patient's direction only. Never mix high and low causes.
+- For an individual NORMAL numeric result, explain why being within this laboratory's interval is reassuring for this measure, without implying that it rules out disease.
+- For an individual NORMAL result, use if_abnormal for separately labelled LOW and HIGH possibilities, only when sources support each direction.
+- For an individual HIGH/LOW result, explain how the measured change may affect the relevant body function when sources support this.
+- For an individual HIGH/LOW result, use may_indicate for possible causes or associations in the patient's direction only. Never mix high and low causes.
 - Do not put possible disease lists beside a normal result except in the clearly labelled if_abnormal section.
 - Avoid repeating the same point across sections. Do not repeat the numeric result or range in every section.
 - Make every explanation specific to the named test. Never copy explanations or causes from another test in the same panel.
