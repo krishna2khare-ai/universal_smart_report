@@ -219,8 +219,8 @@ def test_cli_variant_flag_reaches_the_pipeline(monkeypatch, tmp_path):
         cli.main([str(source), "--variant", "glossy"])
 
 
-def test_hybrid_combines_dashboard_summary_and_concise_panel_detail(tmp_path):
-    """Hybrid keeps its overview, explains flagged results once, and avoids a second all-results section."""
+def test_hybrid_preserves_dashboard_profile_detail_and_full_explanations(tmp_path):
+    """Hybrid retains the reference layout: overview, profile detail, then the full explanation section."""
     rows = [
         result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
         result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
@@ -241,13 +241,13 @@ def test_hybrid_combines_dashboard_summary_and_concise_panel_detail(tmp_path):
 
     assert "Your health summary" in text
     assert "Your health picture" in text
-    assert "Your results explained" not in text
-    assert text.count("WHAT IT IS") == 2
+    assert "Your results explained" in text
+    assert text.count("WHAT IT IS") >= 3
     assert "Other results in this profile" not in text
     assert "Same-profile context only" not in text
     assert "RDW-SD" in text and "Haemoglobin" in text
 
-def test_hybrid_explanations_stay_with_flagged_panel_cards(tmp_path):
+def test_hybrid_keeps_flagged_panel_cards_and_full_explanation_section(tmp_path):
     rows = [
         result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
         result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
@@ -257,8 +257,8 @@ def test_hybrid_explanations_stay_with_flagged_panel_cards(tmp_path):
     pages = pdf_pages(path)
     text = flat(" ".join(pages))
 
-    assert "Your results explained" not in text
-    assert text.count("WHAT IT IS") == 2
+    assert "Your results explained" in text
+    assert text.count("WHAT IT IS") >= 2
     assert "Other results in this profile" not in text
     assert "Same-profile context only" not in text
     assert "WHAT IT IS" in text and "WHY IT MATTERS" in text
