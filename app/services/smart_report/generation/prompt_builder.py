@@ -203,12 +203,12 @@ def _direction_fields(comparison: str, value: str) -> tuple[str, str]:
     if comparison in {"LOW", "HIGH"}:
         word = comparison.lower()
         return (
-            f"1 sentence: what a {word} result can mean, from the sources. No numbers.",
+            f"1-2 short sentences: explain the possible meaning of a {word} result using the sources. No numbers.",
             f'["up to 4 short items, 3-8 words each: things the sources link to a {word} result"]',
         )
     if comparison == "NORMAL":
         return (
-            "1 sentence: what a result inside the lab's range usually means, only if the sources say so; else empty. No numbers.",
+            "1-2 short sentences: explain what being inside the lab range does and does not establish, only if sources say so; else empty. No numbers.",
             "[] (leave empty: the result is inside the lab's range)",
         )
     return (
@@ -248,11 +248,11 @@ SOURCES
 Reply with this JSON object. Every sentence and list item ends with a citation from [1] to [{count}].
 {{
   "one_liner": "1 sentence, 20 words or fewer: what this test checks, in plain words",
-  "what_it_is": "1-2 sentences: what is measured and what it does in the body",
-  "why_it_matters": "1-2 sentences: why doctors check it",
+  "what_it_is": "2-3 short sentences: what is measured, what it does in the body, and useful detail supported by sources",
+  "why_it_matters": "2-3 short sentences: why doctors check it and what information it contributes; do not overstate its meaning",
   "your_result": "{your_result}",
   "may_indicate": {may_indicate},
-  "talk_to_doctor": "1-2 sentences: what you could ask your doctor, or things the sources say can affect this result"
+  "talk_to_doctor": "2-3 short sentences: useful questions to discuss, relevant factors or limitations explicitly covered by the sources"
 }}""".strip()
 
 
