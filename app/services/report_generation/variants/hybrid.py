@@ -32,6 +32,7 @@ CORE_ANCHORS = {
     "mean corpuscular volume",
     "mcv",
     "white blood cell count",
+    "total leucocytes (wbc) count",
     "wbc",
     "platelet count",
 }
