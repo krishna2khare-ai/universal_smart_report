@@ -187,7 +187,9 @@ def _test_card(row: dict[str, Any], styles) -> Table:
         )
         rows.append([box])
     rows.extend([[flowable] for flowable in kit.explanation_body(
-        row, styles, ACCENT, inner, icon_size=13, keys=("what_it_is", "your_result", "why_it_matters", "talk_to_doctor"))])
+        row, styles, ACCENT, inner, icon_size=13, keys=(
+            "what_it_is", "your_result", "why_it_matters",
+            "how_it_may_affect_you", "talk_to_doctor"))])
     return kit.card(rows, WIDTH, background=kit.SOFT, border=kit.LINE, accent_bar=meta["color"], padding=10)
 
 
