@@ -145,6 +145,8 @@ How to write:
   "dangerous", "serious" or "life-threatening".
 - Talk about possibilities, not certainties: use "may" or "can".
 - End every sentence and every list item with the number of the source that says it, like [1].
+- When a source has separate high and low result explanations, preserve its relevant details and include only the direction matching the supplied lab comparison.
+- Keep possible causes as possibilities. Do not imply that any listed cause applies to this person.
 
 Never:
 - say which illness the reader has, or that a result proves or confirms an illness;
@@ -204,12 +206,12 @@ def _direction_fields(comparison: str, value: str) -> tuple[str, str]:
     if comparison in {"LOW", "HIGH"}:
         word = comparison.lower()
         return (
-            f"2-3 short sentences: explain what this direction means according to the source, without diagnosing. No numbers.",
+            f"2-3 short sentences: interpret this {word} comparison using the source's result-meaning section. Do not diagnose. No numbers.",
             f'["up to 6 concise items: source-supported causes, conditions, or factors associated with a {word} result; include context where supplied"]',
         )
     if comparison == "NORMAL":
         return (
-            "One short sentence: state that the result is inside this laboratory range and that this alone does not rule in or rule out a condition, only if sources support that limitation. No numbers.",
+            "Leave empty. The report automatically prints the result and its exact laboratory comparison; do not repeat it. No numbers.",
             "[] (leave empty: the result is inside the lab's range)",
         )
     return (
@@ -253,7 +255,7 @@ Reply with this JSON object. Every sentence and list item ends with a citation f
   "why_it_matters": "2-3 short sentences: why the test is used, what conditions or changes it helps assess or monitor, and what other tests may be considered when the source says so",
   "your_result": "{your_result}",
   "may_indicate": {may_indicate},
-  "talk_to_doctor": "At most 1 specific sentence, only when the sources give a useful follow-up point or limitation; otherwise leave empty. Do not add generic questions."
+  "talk_to_doctor": "At most 1 specific sentence about a source-supported limitation, related test, or follow-up consideration for this test. Otherwise leave empty; never add generic questions."
 }}""".strip()
 
 
