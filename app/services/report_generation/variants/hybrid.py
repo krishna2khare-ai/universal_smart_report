@@ -14,7 +14,7 @@ from reportlab.platypus import KeepTogether, NextPageTemplate, PageBreak, Paragr
 
 from app.services.report_generation import visual_kit as kit
 from app.services.report_generation.variants import clinic, health_picture, vivid
-from app.services.report_generation.report_view import ResultStatus, build_report_view
+from app.services.report_generation.report_view import build_report_view
 
 VARIANT = "hybrid"
 ACCENT = clinic.ACCENT
