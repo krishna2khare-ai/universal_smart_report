@@ -107,15 +107,23 @@ RESPONSE FORMAT:
    exactly as provided. Explain the comparison only when it is established.
    Do not calculate or invent a new interval.
 
-4. What high or low results may indicate:
-   Include only associations explicitly supported by retrieved sources.
-   If a direction is not covered, say the information is unavailable.
+4. If the result is within the laboratory's range:
+   Explain what aspect of this measurement is reassuring, without suggesting
+   that the result rules out disease. Also explain what low and high results
+   could indicate in separate, clearly labelled subsections. Include only
+   directions and causes supported by retrieved sources.
 
-5. Important limitations:
+5. If the result is above or below the laboratory's range:
+   Explain what the observed direction means for this test, how it may affect
+   the relevant body function when sources support that, and possible causes
+   associated with that direction only. Do not mix high and low causes.
+
+6. Important limitations:
    Include relevant limitations and explain that one laboratory result alone
-   does not establish a diagnosis.
+   does not establish a diagnosis. If a detail is not in the supplied sources,
+   state that it is unavailable instead of guessing.
 
-6. Sources:
+7. Sources:
    Use citations such as [1] and [2] next to claims they support.
 
 IMPORTANT:
