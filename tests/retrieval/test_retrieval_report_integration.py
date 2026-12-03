@@ -438,6 +438,7 @@ def test_normal_result_explains_reassurance_and_separates_both_abnormal_directio
         if_abnormal=[
             "LOW: Low levels may occur with iron deficiency or blood loss [1].",
             "HIGH: High levels may occur with dehydration or long-term low oxygen [1].",
+            "Another possible explanation without a direction label [1].",
         ],
     ))
 
