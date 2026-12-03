@@ -470,7 +470,6 @@ def test_abnormal_result_keeps_only_the_observed_direction_and_explains_possible
     )["obs-low"]
 
     assert record["explanation_status"] == "EXPLAINED"
-    assert record["how_it_may_affect_you"] if False else True
     assert record["sections"]["how_it_may_affect_you"] == (
         "A low level can reduce oxygen delivery to body tissues [1]."
     )
