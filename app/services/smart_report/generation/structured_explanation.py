@@ -231,7 +231,12 @@ def ground_sections(fields: Mapping[str, Any], *, comparison: str) -> GroundedSe
         )
         if allowed:
             kept = [item for item in items if cited_references(item)]
-            dropped += len(items) - len(kept)
+            if key == "if_abnormal":
+                # A normal result may mention causes only when the direction is explicit.
+                labelled = [item for item in kept if re.match(r"^\\s*(?:LOW|HIGH)\\s*:", item, re.IGNORECASE)]
+                dropped += len(kept) - len(labelled)
+                kept = labelled
+            dropped += len(items) - len(kept) - (len(items) - len([item for item in items if cited_references(item)])) if key == "if_abnormal" else len(items) - len(kept)
             sections[key] = kept[:MAY_INDICATE_MAX_ITEMS]
         else:
             dropped += len(items)
