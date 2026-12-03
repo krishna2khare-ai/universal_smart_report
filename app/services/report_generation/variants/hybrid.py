@@ -1,8 +1,8 @@
-"""Hybrid Smart Report: dashboard + Health Picture summary/explanations + clinic result detail.
+"""Hybrid Smart Report: dashboard + Health Picture summary + concise clinic detail.
 
-All medical values, statuses and explanation content are sourced from the shared
-report view. Explanation cards omit repetitive profile lists and include only
-knowledge-backed explanatory text.
+Flagged results receive detailed, cited cards; normal results remain in compact
+panel tables. Unclassified results are retained in a review table without
+repeated per-result missing-explanation messages.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from reportlab.lib.units import mm
-from reportlab.platypus import KeepTogether, NextPageTemplate, PageBreak, Paragraph, Spacer
+from reportlab.platypus import NextPageTemplate
 
 from app.services.report_generation import visual_kit as kit
 from app.services.report_generation.variants import clinic, health_picture, vivid
@@ -33,57 +33,8 @@ def _painter(view: dict[str, Any]):
     return paint
 
 
-def _explained_cards(view: dict[str, Any], styles) -> list:
-    """Health Picture explanation cards without repetitive same-profile lists."""
-    rows = [
-        row
-        for panel in view["panels"]
-        for row in panel["rows"]
-        if row["explanation"]["state"] == "EXPLAINED"
-    ]
-    rows.sort(key=lambda row: kit.STATUS_ORDER.index(row["status"]))
-
-    heading = Paragraph("Your results explained", styles["h1"])
-    introduction = Paragraph(
-        "These explanations describe what each test measures, why it is used, and how to understand "
-        "the laboratory comparison. Medical details are included only when supported by retrieved sources.",
-        styles["small"],
-    )
-    cards = []
-    for row in rows:
-        meta = kit.status_meta(row["status"])
-        head = [
-            Paragraph(f"<font color='{ACCENT}' size='13'>{kit.text(kit.display_name(row))}</font>", styles["h3"]),
-            Paragraph(
-                f"Result: <font color='{meta['color']}'><b>{kit.value_with_unit(row)}</b></font> &nbsp; "
-                f"Range: <b>{kit.text(row['reference_range'], 'not stated')}</b>",
-                styles["body"],
-            ),
-        ]
-        tube = kit.icon_badge("tube", 34, meta["tint"], foreground=meta["color"])
-        body = kit.explanation_body(row, styles, ACCENT, WIDTH - 70, icon_size=13)
-        cards.append(kit.card(
-            [[tube, head + body]],
-            WIDTH,
-            background="#FFFFFF",
-            border=kit.LINE,
-            padding=8,
-            col_widths=[46, WIDTH - 46],
-        ))
-
-    story = []
-    if cards:
-        # Keep the heading and first explanation together.
-        story.append(KeepTogether([heading, introduction, Spacer(1, 6), cards[0]]))
-        for block in cards[1:]:
-            story.extend([Spacer(1, 6), KeepTogether([block])])
-    else:
-        story.extend([heading, introduction])
-    return story + [PageBreak()]
-
-
 def render(report_payload: dict[str, Any], output_path: str | Path) -> Path:
-    """Render combined Hybrid + Health Picture design with expanded, grounded explanations."""
+    """Render concise Hybrid layout with detailed cards only for flagged results."""
     view = build_report_view(report_payload)
     styles = kit.make_styles(ACCENT)
     story: list = [NextPageTemplate("body")]
@@ -96,10 +47,7 @@ def render(report_payload: dict[str, Any], output_path: str | Path) -> Path:
 
     # Preserve Hybrid's source-faithful profile result cards and compact tables.
     for panel in view["panels"]:
-        story += clinic._panel_section(panel, styles)
-
-    # Use Health Picture explanation cards without repetitive same-profile lists.
-    story += _explained_cards(view, styles)
+        story += clinic._panel_section(panel, styles, show_unexplained_note=False)
 
     # Preserve the full source-data table, references, warnings and draft notes.
     story += health_picture._clinical_data(view, styles)
