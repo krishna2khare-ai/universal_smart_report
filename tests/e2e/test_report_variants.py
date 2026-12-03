@@ -284,7 +284,7 @@ def test_hybrid_explanation_section_is_selective_and_avoids_repeating_flagged_re
     ))))
 
     # Normal anchors remain detailed; routine differential rows stay in tables.
-    assert text.count("WHAT IT IS") == 5
+    assert text.count("WHAT IT IS") == 6
     assert "Neutrophils" in text and "Lymphocytes" in text
     # MCHC is explained in its abnormal profile card, not repeated in the later section.
     assert text.count("MCHC") >= 1
