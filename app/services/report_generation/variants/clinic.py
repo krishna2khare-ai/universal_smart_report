@@ -191,7 +191,8 @@ def _test_card(row: dict[str, Any], styles) -> Table:
     return kit.card(rows, WIDTH, background=kit.SOFT, border=kit.LINE, accent_bar=meta["color"], padding=10)
 
 
-def _compact_table(rows: list[dict[str, Any]], styles, title: str, caption: str | None) -> list:
+def _compact_table(rows: list[dict[str, Any]], styles, title: str, caption: str | None,
+                   show_unexplained_note: bool = True) -> list:
     data = [[
         "",
         Paragraph("<b>Test name</b>", styles["small"]),
@@ -204,7 +205,7 @@ def _compact_table(rows: list[dict[str, Any]], styles, title: str, caption: str 
         summary = kit.one_liner_markup(row)
         if summary:
             name += f"<br/><font size='6.8' color='{kit.MUTED}'>{summary}</font>"
-        elif row["explanation"]["state"] != "EXPLAINED":
+        elif show_unexplained_note and row["explanation"]["state"] != "EXPLAINED":
             name += f"<br/><font size='6.4' color='{kit.MUTED}'><i>{kit.text(kit.unexplained_note(row))}</i></font>"
         note = kit.printed_name_note(row)
         if note:
@@ -234,7 +235,7 @@ def _compact_table(rows: list[dict[str, Any]], styles, title: str, caption: str 
     return [KeepTogether(heading + [table])] if len(rows) <= 8 else heading + [table]
 
 
-def _panel_section(panel: dict[str, Any], styles) -> list:
+def _panel_section(panel: dict[str, Any], styles, show_unexplained_note: bool = True) -> list:
     flagged = [row for row in panel["rows"] if row["status"] in (ResultStatus.HIGH.value, ResultStatus.LOW.value)]
     normal = [row for row in panel["rows"] if row["status"] == ResultStatus.NORMAL.value]
     other = [row for row in panel["rows"] if row["status"] == ResultStatus.UNCLASSIFIED.value]
@@ -248,7 +249,7 @@ def _panel_section(panel: dict[str, Any], styles) -> list:
         story += [Spacer(1, 9), *_compact_table(
             other, styles, "Other results (not classified)",
             "Shown exactly as printed. These are words, or results without a range that can be compared, "
-            "so they get no colour.")]
+            "so they get no colour.", show_unexplained_note=show_unexplained_note)]
     story.append(Spacer(1, 16))
     return story
 
