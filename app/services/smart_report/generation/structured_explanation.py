@@ -207,6 +207,15 @@ def ground_sections(fields: Mapping[str, Any], *, comparison: str) -> GroundedSe
     for key in TEXT_SECTION_KEYS:
         text = normalize_citations(_as_text(fields.get(key)))
         raw_parts.append(text)
+        direction_allowed = (
+            key not in {"why_reassuring", "how_it_may_affect_you"}
+            or (key == "why_reassuring" and comparison == "NORMAL")
+            or (key == "how_it_may_affect_you" and comparison in DIRECTIONAL)
+        )
+        if not direction_allowed:
+            sections[key] = ""
+            dropped += len(split_sentences(text))
+            continue
         sections[key], removed = cited_statements(text)
         dropped += removed
 
