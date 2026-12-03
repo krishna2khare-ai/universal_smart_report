@@ -219,8 +219,8 @@ def test_cli_variant_flag_reaches_the_pipeline(monkeypatch, tmp_path):
         cli.main([str(source), "--variant", "glossy"])
 
 
-def test_hybrid_combines_health_picture_summary_and_explanation_cards(tmp_path):
-    """Hybrid keeps the Health Picture summary and omits repetitive profile lists."""
+def test_hybrid_combines_dashboard_summary_and_concise_panel_detail(tmp_path):
+    """Hybrid keeps its overview, explains flagged results once, and avoids a second all-results section."""
     rows = [
         result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
         result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
@@ -241,12 +241,13 @@ def test_hybrid_combines_health_picture_summary_and_explanation_cards(tmp_path):
 
     assert "Your health summary" in text
     assert "Your health picture" in text
-    assert "Your results explained" in text
+    assert "Your results explained" not in text
+    assert text.count("WHAT IT IS") == 2
     assert "Other results in this profile" not in text
     assert "Same-profile context only" not in text
     assert "RDW-SD" in text and "Haemoglobin" in text
 
-def test_hybrid_explanations_omit_profile_lists_and_keep_heading_with_first_card(tmp_path):
+def test_hybrid_explanations_stay_with_flagged_panel_cards(tmp_path):
     rows = [
         result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
         result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
@@ -256,12 +257,23 @@ def test_hybrid_explanations_omit_profile_lists_and_keep_heading_with_first_card
     pages = pdf_pages(path)
     text = flat(" ".join(pages))
 
-    assert "Your results explained" in text
+    assert "Your results explained" not in text
+    assert text.count("WHAT IT IS") == 2
     assert "Other results in this profile" not in text
     assert "Same-profile context only" not in text
     assert "WHAT IT IS" in text and "WHY IT MATTERS" in text
-    heading_page = next(page for page in pages if "Your results explained" in page)
-    assert "Mean Corpuscular Volume" in heading_page
+
+def test_hybrid_unclassified_rows_are_grouped_without_repeated_missing_explanation_notes(tmp_path):
+    rows = [
+        result("low", "MCHC", "28.6", "%", "30 - 35", range_comparison="LOW"),
+        result("qual", "Urine Colour", "PALE YELLOW", None, "Straw/Pale Yellow",
+               value_type="QUALITATIVE", panel="Urinalysis"),
+    ]
+    text = flat(" ".join(pdf_pages(render_variant(payload(rows), tmp_path / "hybrid-unclassified.pdf", "hybrid"))))
+    assert "Other results (not classified)" in text
+    assert "Shown exactly as printed" in text
+    assert "No explanation yet" not in text
+
 
 def test_explanation_typography_and_sources_are_cleaned_for_display():
     sources = [
