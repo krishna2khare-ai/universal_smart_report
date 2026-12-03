@@ -138,13 +138,18 @@ Do not use outside knowledge. If the sources do not cover a part, leave it empty
 
 How to write:
 - Short sentences of 15 words or fewer. Use enough sentences to explain the test clearly. For HIGH/LOW results, use the source's specific result-meaning content rather than generic wording. For NORMAL results, keep interpretation concise and do not list causes of high or low results.
-- Avoid repeating the same point across sections. Do not repeat the numeric result or range in every section. For HIGH/LOW, include relevant source-supported causes and factors in may_indicate. For NORMAL, leave may_indicate empty and keep your_result to one concise interpretation.
+- Avoid repeating the same point across sections. Do not repeat the numeric result or range in every section.
+- For HIGH/LOW, use the source section about result meanings. Select causes and factors for the patient's direction only; never mix high and low lists.
+- For NORMAL, leave may_indicate empty. The report inserts the exact result/range comparison automatically, so leave your_result empty.
+- Make every explanation specific to the named test. Never copy explanations or causes from another test in the same panel.
 - Everyday words. If a medical word is needed, explain it in brackets,
   for example "anaemia (too few healthy red blood cells)".
 - Speak to the reader as "you". Be calm and kind. Avoid alarming words such as
   "dangerous", "serious" or "life-threatening".
 - Talk about possibilities, not certainties: use "may" or "can".
 - End every sentence and every list item with the number of the source that says it, like [1].
+- When a source has separate high and low result explanations, preserve its relevant details and include only the direction matching the supplied lab comparison.
+- Keep possible causes as possibilities. Do not imply that any listed cause applies to this person.
 - When a source has separate high and low result explanations, preserve its relevant details and include only the direction matching the supplied lab comparison.
 - Keep possible causes as possibilities. Do not imply that any listed cause applies to this person.
 
