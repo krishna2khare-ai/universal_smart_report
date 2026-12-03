@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from app.api import reports
 from app.services.report_generation.pdf_generator import GENERATED_REPORT_MARKER
 from app.services.report_generation.range_gauge import build_gauge
+from app.services.report_generation import visual_kit
 from app.services.report_generation.report_view import build_report_view
 from app.services.report_generation.variants import VARIANT_NAMES, render_variant, resolve_variants
 from app.services.smart_report import pipeline
@@ -261,3 +262,16 @@ def test_hybrid_explanations_omit_profile_lists_and_keep_heading_with_first_card
     assert "WHAT IT IS" in text and "WHY IT MATTERS" in text
     heading_page = next(page for page in pages if "Your results explained" in page)
     assert "Mean Corpuscular Volume" in heading_page
+
+def test_explanation_typography_and_sources_are_cleaned_for_display():
+    sources = [
+        {"reference": "[1]", "title": "RBC Indices", "publisher": "NIH", "url": URL},
+        {"reference": "[2]", "title": "RBC Indices", "publisher": "NIH", "url": URL},
+    ]
+    markup = visual_kit.cited("oxygen■carrying protein [1][2]", sources)
+    footer = visual_kit.sources_markup(sources)
+
+    assert "oxygen-carrying protein" in markup
+    assert "■" not in markup
+    assert "[1], [2]" in footer
+    assert footer.count("RBC Indices") == 1
