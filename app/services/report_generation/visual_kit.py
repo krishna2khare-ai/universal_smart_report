@@ -123,12 +123,12 @@ def cited(value: str, sources: list[dict[str, Any]]) -> str:
     names, values, units and reference ranges remain verbatim in their data tables.
     """
     replacements = {
-        "\\u2010": "-", "\\u2011": "-", "\\u2012": "-", "\\u2013": "-",
-        "\\u2014": "-", "\\u2015": "-", "\\u2212": "-", "\\u25a0": "-",
-        "\\ufffd": "-", "\\u00ad": "",
+        "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-",
+        "\u2014": "-", "\u2015": "-", "\u2212": "-", "\u25a0": "-",
+        "\ufffd": "-", "\u00ad": "",
     }
     display = str(value or "").translate(str.maketrans(replacements))
-    display = display.replace("\\u00a0", " ")
+    display = display.replace("\u00a0", " ")
     return _link_citations(text(display), sources)
 
 
