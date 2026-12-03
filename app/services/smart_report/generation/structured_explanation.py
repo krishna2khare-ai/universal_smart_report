@@ -140,7 +140,7 @@ def _headed_fields(raw: str) -> dict[str, Any] | None:
         return None
     parsed: dict[str, Any] = {}
     for key, lines in fields.items():
-        if key == "may_indicate":
+        if key in LIST_SECTION_KEYS:
             parsed[key] = [_BULLET.sub("", line) for line in lines]
         else:
             parsed[key] = " ".join(_BULLET.sub("", line) for line in lines)
