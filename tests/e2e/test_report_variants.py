@@ -296,3 +296,34 @@ def test_explanation_prompt_requests_full_source_sections_and_directional_detail
     assert "What do the results mean?" in prompt
     assert "up to 6 concise items" in prompt
     assert "generic questions" in prompt
+
+
+@pytest.mark.parametrize(
+    "comparison,expected",
+    [
+        ("HIGH", "up to 6 concise items"),
+        ("LOW", "up to 6 concise items"),
+        ("NORMAL", "Leave empty"),
+        ("UNCLASSIFIED", "result was not compared"),
+    ],
+)
+def test_explanation_prompt_selects_direction_specific_information(comparison, expected):
+    from app.services.smart_report.generation.prompt_builder import build_explanation_prompt
+
+    prompt = build_explanation_prompt(
+        {"normalized_test_name": "Mean platelet volume", "original_test_name": "MPV",
+         "value": "13.5", "unit": "fL", "reference_range": "7.4-11.0",
+         "comparison": comparison},
+        [
+            {"title": "MPV Blood Test", "section_title": "What is it?",
+             "content": "MPV measures average platelet size."},
+            {"title": "MPV Blood Test", "section_title": "What is it used for?",
+             "content": "It is considered with platelet count."},
+            {"title": "MPV Blood Test", "section_title": "What do the results mean?",
+             "content": "High and low MPV may have different associations."},
+        ],
+    )
+    assert expected in prompt
+    assert "Do not copy explanations or causes from another test" in prompt
+    if comparison == "NORMAL":
+        assert '"may_indicate": []' in prompt
