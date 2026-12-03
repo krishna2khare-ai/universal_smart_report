@@ -54,9 +54,9 @@ KNOWLEDGE_STATUS_BASIS = "OWNER_POLICY_2026_12_01_ALL_CHROMA_CHUNKS_APPROVED"
 
 _SECTION_PRIORITY = (
     (re.compile(r"^\s*what (?:is|are) (?:a|an|the)?", re.IGNORECASE), 0),
-    (re.compile(r"what do the results mean", re.IGNORECASE), 1),
-    (re.compile(r"used for|why do i need", re.IGNORECASE), 2),
-    (re.compile(r"anything else", re.IGNORECASE), 3),
+    (re.compile(r"used for|why (?:is|do|would)|purpose", re.IGNORECASE), 1),
+    (re.compile(r"what do the results mean|high (?:or|and) low|results? (?:may )?mean", re.IGNORECASE), 2),
+    (re.compile(r"anything else|other (?:information|considerations)|limitations?", re.IGNORECASE), 3),
 )
 
 Embedder = Callable[[str], list[float]]
@@ -168,7 +168,7 @@ def _topic_documents(
 
 def _select(accepted: list[tuple[CorpusChunk, RelevanceVerdict, dict]], max_test_chunks: int,
             max_panel_chunks: int) -> list[dict[str, Any]]:
-    """Best evidence first: definition, results, uses; at most 2 chunks per document."""
+    """Select complementary test-specific source sections: definition, purpose, result meaning, then limitations/context."""
     def order(item):
         chunk, verdict, record = item
         return (section_priority(chunk.section_title), -record["similarity"])
@@ -200,7 +200,7 @@ def _select(accepted: list[tuple[CorpusChunk, RelevanceVerdict, dict]], max_test
             if len(selected) >= max_test_chunks:
                 break
             fingerprint = record["content_hash"] or chunk.content.strip()
-            if fingerprint in seen_text or per_document[document_key] >= 2:
+            if fingerprint in seen_text or per_document[document_key] >= 4:
                 continue
             seen_text.add(fingerprint)
             per_document[document_key] += 1
@@ -221,7 +221,7 @@ def retrieve_for_observation(
     corpus: KnowledgeCorpus | None = None,
     embed: Embedder | None = None,
     use_curated_links: bool = True,
-    max_test_chunks: int = 3,
+    max_test_chunks: int = 4,
     max_panel_chunks: int = 1,
     candidate_pool: int = 50,
     query: str | None = None,

@@ -235,3 +235,12 @@ def test_empty_corpus_returns_no_knowledge():
     )
 
     assert outcome.selected == [] and not outcome.has_relevant_knowledge
+
+
+def test_retrieval_prioritizes_definition_purpose_result_meaning_and_context():
+    from app.services.smart_report.knowledge.retriever_hybrid import section_priority
+
+    assert section_priority("What is it?") == 0
+    assert section_priority("What is it used for?") == 1
+    assert section_priority("What do the results mean?") == 2
+    assert section_priority("Anything else") == 3

@@ -3,9 +3,9 @@
 Production path of generate-from-file (FR-RAG-01, FR-EXP-01, FR-EXP-02):
 observation -> ``retrieve_for_observation`` (hybrid + relevance check)
 -> no relevant knowledge: EXPLANATION_UNAVAILABLE, no LLM call (FR-RAG-08)
--> one LLM call with test facts and the top 2 trimmed chunks, never patient
-   identifiers (BR-SR-08); the answer is JSON sections; malformed JSON gets one
-   retry, then EXPLANATION_UNAVAILABLE
+-> one LLM call with test facts and up to four complementary, trimmed
+   test-specific source sections (definition, purpose, result meaning, context),
+   never patient identifiers (BR-SR-08); malformed JSON gets one retry
 -> citations must map to supplied chunks or the output is discarded (FR-RAG-09);
    uncited statements are dropped section by section
 -> safety rules over every section; a violation withholds the record (FR-RAG-10).
@@ -110,8 +110,8 @@ LLM_MAX_ATTEMPTS = 6
 LLM_BACKOFF_SECONDS = (5.0, 10.0, 20.0, 30.0, 45.0)
 # gpt-oss spends part of the budget on hidden reasoning; JSON sections need >= 900 (CEO).
 LLM_MAX_TOKENS = 1000
-# CEO 2026-12-01: lean prompts under per-minute token limits: top 2 chunks per test.
-PROMPT_CHUNKS = 2
+# Four complementary sections per test: definition, purpose, result meaning and context.
+PROMPT_CHUNKS = 4
 RETRY_NOTE = (
     "\n\nYour previous answer was not a valid JSON object with the keys above. "
     "Reply with the JSON object only."

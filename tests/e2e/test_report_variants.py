@@ -11,13 +11,14 @@ from fastapi.testclient import TestClient
 from app.api import reports
 from app.services.report_generation.pdf_generator import GENERATED_REPORT_MARKER
 from app.services.report_generation.range_gauge import build_gauge
+from app.services.report_generation import visual_kit
 from app.services.report_generation.report_view import build_report_view
 from app.services.report_generation.variants import VARIANT_NAMES, render_variant, resolve_variants
 from app.services.smart_report import pipeline
 from scripts import generate_smart_report as cli
 
 BANNER = "DRAFT \N{EM DASH} PENDING CLINICIAN REVIEW"
-VISUAL = ("clinic", "health-picture", "vivid")
+VISUAL = ("clinic", "health-picture", "vivid", "hybrid")
 URL = "https://medlineplus.gov/lab-tests/hemoglobin-test/"
 
 
@@ -71,7 +72,7 @@ def test_generated_variants_are_refused_as_input(tmp_path, variant):
         assert pipeline.is_generated_smart_report(document)
 
 
-@pytest.mark.parametrize("variant", ("clinic", "vivid", "health-picture"))
+@pytest.mark.parametrize("variant", ("clinic", "vivid", "health-picture", "hybrid"))
 def test_structured_sections_render_with_clickable_citations(tmp_path, variant):
     """FR-EXP-01: sections appear when present, empty items are dropped, citations link to the source."""
     path = render_variant(body(test_explanations=[structured("low")]), tmp_path / "s.pdf", variant)
@@ -144,7 +145,7 @@ def test_no_gauge_when_the_data_does_not_support_one(row):
 
 def test_unknown_variant_is_rejected_and_all_expands():
     assert resolve_variants("all") == VARIANT_NAMES
-    assert resolve_variants(None) == ("classic",)
+    assert resolve_variants(None) == ("hybrid",)
     with pytest.raises(ValueError, match="Unknown report variant"):
         resolve_variants("glossy")
 
@@ -213,6 +214,116 @@ def test_cli_variant_flag_reaches_the_pipeline(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "generate_smart_report", fake)
     assert cli.main([str(source), "--variant", "all"]) == 0
     assert cli.main([str(source)]) == 0
-    assert seen == ["all", "classic"]
+    assert seen == ["all", "hybrid"]
     with pytest.raises(SystemExit):
         cli.main([str(source), "--variant", "glossy"])
+
+
+def test_hybrid_combines_health_picture_summary_and_explanation_cards(tmp_path):
+    """Hybrid keeps the Health Picture summary and omits repetitive profile lists."""
+    rows = [
+        result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
+        result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
+        result("hb", "Haemoglobin", "14.2", "g/dL", "12 - 16", range_comparison="NORMAL"),
+    ]
+    explanations = [
+        structured("mcv"),
+        structured("rdw"),
+        structured("hb"),
+    ]
+    path = render_variant(
+        payload(rows, test_explanations=explanations),
+        tmp_path / "hybrid-context.pdf",
+        "hybrid",
+    )
+    pages = pdf_pages(path)
+    text = flat(" ".join(pages))
+
+    assert "Your health summary" in text
+    assert "Your health picture" in text
+    assert "Your results explained" in text
+    assert "Other results in this profile" not in text
+    assert "Same-profile context only" not in text
+    assert "RDW-SD" in text and "Haemoglobin" in text
+
+def test_hybrid_explanations_omit_profile_lists_and_keep_heading_with_first_card(tmp_path):
+    rows = [
+        result("mcv", "Mean Corpuscular Volume", "101", "fL", "76 - 100", range_comparison="HIGH"),
+        result("rdw", "RDW-SD", "54.1", "fL", "29 - 46", range_comparison="HIGH"),
+    ]
+    explanations = [structured("mcv"), structured("rdw")]
+    path = render_variant(payload(rows, test_explanations=explanations), tmp_path / "hybrid-no-profile-list.pdf", "hybrid")
+    pages = pdf_pages(path)
+    text = flat(" ".join(pages))
+
+    assert "Your results explained" in text
+    assert "Other results in this profile" not in text
+    assert "Same-profile context only" not in text
+    assert "WHAT IT IS" in text and "WHY IT MATTERS" in text
+    heading_page = next(page for page in pages if "Your results explained" in page)
+    assert "Mean Corpuscular Volume" in heading_page
+
+def test_explanation_typography_and_sources_are_cleaned_for_display():
+    sources = [
+        {"reference": "[1]", "title": "RBC Indices", "publisher": "NIH", "url": URL},
+        {"reference": "[2]", "title": "RBC Indices", "publisher": "NIH", "url": URL},
+    ]
+    markup = visual_kit.cited("oxygen\u2011carrying protein; bone\u2011marrow [1][2]", sources)
+    footer = visual_kit.sources_markup(sources)
+
+    assert "oxygen-carrying protein" in markup
+    assert "bone-marrow" in markup
+    assert "\u2011" not in markup
+    assert "[1], [2]" in footer
+    assert footer.count("RBC Indices") == 1
+
+def test_explanation_prompt_requests_full_source_sections_and_directional_detail():
+    from app.services.smart_report.generation.prompt_builder import build_explanation_prompt
+
+    chunks = [
+        {"title": "White Blood Count (WBC)", "section_title": "What is it?", "content": "Measures white blood cells."},
+        {"title": "White Blood Count (WBC)", "section_title": "What is it used for?", "content": "Used to assess high and low WBC disorders."},
+        {"title": "White Blood Count (WBC)", "section_title": "What do the results mean?", "content": "High and low result causes."},
+        {"title": "White Blood Count (WBC)", "section_title": "Anything else", "content": "Consider blood differential."},
+    ]
+    prompt = build_explanation_prompt(
+        {"normalized_test_name": "White blood cell count", "original_test_name": "WBC",
+         "value": "12000", "unit": "cells/uL", "reference_range": "4000-11000",
+         "comparison": "HIGH"},
+        chunks,
+    )
+    assert "What is it used for?" in prompt
+    assert "What do the results mean?" in prompt
+    assert "up to 6 concise items" in prompt
+    assert "generic questions" in prompt
+
+
+@pytest.mark.parametrize(
+    "comparison,expected",
+    [
+        ("HIGH", "up to 6 concise items"),
+        ("LOW", "up to 6 concise items"),
+        ("NORMAL", "Leave empty"),
+        ("UNCLASSIFIED", "result was not compared"),
+    ],
+)
+def test_explanation_prompt_selects_direction_specific_information(comparison, expected):
+    from app.services.smart_report.generation.prompt_builder import build_explanation_prompt
+
+    prompt = build_explanation_prompt(
+        {"normalized_test_name": "Mean platelet volume", "original_test_name": "MPV",
+         "value": "13.5", "unit": "fL", "reference_range": "7.4-11.0",
+         "comparison": comparison},
+        [
+            {"title": "MPV Blood Test", "section_title": "What is it?",
+             "content": "MPV measures average platelet size."},
+            {"title": "MPV Blood Test", "section_title": "What is it used for?",
+             "content": "It is considered with platelet count."},
+            {"title": "MPV Blood Test", "section_title": "What do the results mean?",
+             "content": "High and low MPV may have different associations."},
+        ],
+    )
+    assert expected in prompt
+    assert "Do not copy explanations or causes from another test" in prompt
+    if comparison == "NORMAL":
+        assert '"may_indicate": []' in prompt

@@ -11,16 +11,18 @@ from typing import Any, Callable, Iterable
 
 from app.services.report_generation.pdf_generator import generate_report_pdf
 
-DEFAULT_VARIANT = "classic"
+DEFAULT_VARIANT = "hybrid"
 ALL_VARIANTS = "all"
 # Display order; also the order `all` renders in.
-VARIANT_NAMES: tuple[str, ...] = ("classic", "clinic", "health-picture", "vivid")
+VARIANT_NAMES: tuple[str, ...] = ("classic", "clinic", "health-picture", "vivid", "hybrid")
 
 
 def _renderer(name: str) -> Callable[[dict[str, Any], Path], Path]:
     if name == "classic":
         return generate_report_pdf
-    if name == "clinic":
+    if name == "hybrid":
+        from app.services.report_generation.variants.hybrid import render
+    elif name == "clinic":
         from app.services.report_generation.variants.clinic import render
     elif name == "health-picture":
         from app.services.report_generation.variants.health_picture import render
