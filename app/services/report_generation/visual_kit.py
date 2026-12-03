@@ -117,8 +117,14 @@ def text(value: Any, fallback: str = "") -> str:
 
 
 def cited(value: str, sources: list[dict[str, Any]]) -> str:
-    """Escaped text whose [n] markers link to the cited source."""
-    return _link_citations(text(value), sources)
+    """Escaped explanation text whose [n] markers link to cited sources.
+
+    Some upstream PDF/OCR text contains a black-square placeholder where a
+    hyphen should be. Normalize that display-only artifact in explanations;
+    source laboratory names and result values are not changed.
+    """
+    display = str(value or "").replace("\u25a0", "-")
+    return _link_citations(text(display), sources)
 
 
 def status_meta(status: str) -> dict[str, str]:
@@ -562,13 +568,25 @@ def one_liner_markup(row: dict[str, Any]) -> str | None:
 
 
 def sources_markup(sources: list[dict[str, Any]]) -> str:
-    parts = []
+    """Deduplicate repeated source records while retaining every citation number."""
+    grouped: dict[tuple[str, str, str], list[str]] = {}
     for source in sources:
-        title = text(source.get("title"), "Untitled source")
+        key = (
+            str(source.get("title") or "Untitled source").strip(),
+            str(source.get("publisher") or "").strip(),
+            str(source.get("url") or "").strip(),
+        )
         reference = text(source.get("reference"))
-        if source.get("url"):
-            title = f"<link href=\"{_href(source['url'])}\" color=\"#2D6A8A\"><u>{title}</u></link>"
-        parts.append(f"{reference} {title}")
+        grouped.setdefault(key, [])
+        if reference and reference not in grouped[key]:
+            grouped[key].append(reference)
+
+    parts = []
+    for (raw_title, _publisher, url), references in grouped.items():
+        title = text(raw_title, "Untitled source")
+        if url:
+            title = f"<link href=\"{_href(url)}\" color=\"#2D6A8A\"><u>{title}</u></link>"
+        parts.append(f"{', '.join(references)} {title}")
     return "Sources: " + "; ".join(parts)
 
 
