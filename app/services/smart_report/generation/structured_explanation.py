@@ -2,10 +2,13 @@
 
 One raw LLM answer becomes validated sections:
 parse (JSON; the older headed-text format is still read) -> keep only cited
-statements -> word limits. The caller (``rag_report_integration``) checks that
-citations exist in the supplied sources and runs the safety rules on every
-section. ``your_result`` starts with a sentence built from the laboratory's own
-printed facts (BR-SR-02/03), never from the LLM.
+statements -> enforce comparison-specific sections. The caller checks that
+citations exist in supplied sources and runs safety rules on every section.
+The laboratory's printed result statement is prepended to your_result; the
+LLM cannot change the printed value, unit or reference interval. Normal results
+may include reassurance and separately labelled low/high possibilities.
+Abnormal results may include possible body effects and causes for the observed
+direction only.
 """
 from __future__ import annotations
 
