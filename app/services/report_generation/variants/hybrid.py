@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from reportlab.lib.units import mm
-from reportlab.platypus import KeepTogether, NextPageTemplate, PageBreak, Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus import KeepTogether, NextPageTemplate, PageBreak, Paragraph, Spacer
 
 from app.services.report_generation import visual_kit as kit
 from app.services.report_generation.variants import clinic, health_picture, vivid
@@ -33,51 +33,24 @@ def _painter(view: dict[str, Any]):
     return paint
 
 
-def _related_results(row: dict[str, Any], panel: dict[str, Any], styles) -> list:
-    """Show same-profile values as context, without asserting clinical linkage."""
-    siblings = [item for item in panel["rows"] if item.get("identity") != row.get("identity")]
-    siblings = [item for item in siblings if item.get("value") not in (None, "")]
-    if not siblings:
-        return []
-
-    data = [[Paragraph("<b>Other results in this profile</b>", styles["small"])]]
-    for sibling in siblings[:5]:
-        meta = kit.status_meta(sibling["status"])
-        label = (
-            f"<b>{kit.text(kit.display_name(sibling))}</b> — "
-            f"{kit.text(kit.value_with_unit(sibling))} "
-            f"<font color='{meta['color']}'><b>{meta['label']}</b></font>"
-        )
-        data.append([Paragraph(label, styles["small"])])
-    if len(siblings) > 5:
-        data.append([Paragraph(f"+ {len(siblings) - 5} more results in this profile", styles["tiny"])])
-    context = kit.card(data, WIDTH - 62, background="#F4F7FA", border=kit.LINE, padding=6)
-    note = Paragraph(
-        "Same-profile context only; this list does not imply that the results are medically related.",
-        styles["tiny"],
-    )
-    return [Spacer(1, 4), context, note]
-
-
-def _explained_with_context(view: dict[str, Any], styles) -> list:
-    """Health Picture explanation cards enriched with extracted profile context."""
-    rows = []
-    for panel in view["panels"]:
-        for row in panel["rows"]:
-            if row["explanation"]["state"] == "EXPLAINED":
-                rows.append((row, panel))
-    rows.sort(key=lambda pair: kit.STATUS_ORDER.index(pair[0]["status"]))
-
-    story = [
-        Paragraph("Your results explained", styles["h1"]),
-        Paragraph(
-            "Each explanation uses retrieved medical knowledge. Results outside the printed range come first. "
-            "Related results shown below are other measurements from the same laboratory profile.",
-            styles["small"],
-        ),
-        Spacer(1, 6),
+def _explained_cards(view: dict[str, Any], styles) -> list:
+    """Health Picture explanation cards without repetitive same-profile lists."""
+    rows = [
+        row
+        for panel in view["panels"]
+        for row in panel["rows"]
+        if row["explanation"]["state"] == "EXPLAINED"
     ]
-    for row, panel in rows:
+    rows.sort(key=lambda row: kit.STATUS_ORDER.index(row["status"]))
+
+    heading = Paragraph("Your results explained", styles["h1"])
+    introduction = Paragraph(
+        "These explanations describe what each test measures, why it is used, and how to understand "
+        "the laboratory comparison. Medical details are included only when supported by retrieved sources.",
+        styles["small"],
+    )
+    cards = []
+    for row in rows:
         meta = kit.status_meta(row["status"])
         head = [
             Paragraph(f"<font color='{ACCENT}' size='13'>{kit.text(kit.display_name(row))}</font>", styles["h3"]),
@@ -89,21 +62,28 @@ def _explained_with_context(view: dict[str, Any], styles) -> list:
         ]
         tube = kit.icon_badge("tube", 34, meta["tint"], foreground=meta["color"])
         body = kit.explanation_body(row, styles, ACCENT, WIDTH - 70, icon_size=13)
-        body += _related_results(row, panel, styles)
-        block = kit.card(
+        cards.append(kit.card(
             [[tube, head + body]],
             WIDTH,
             background="#FFFFFF",
             border=kit.LINE,
             padding=8,
             col_widths=[46, WIDTH - 46],
-        )
-        story += [KeepTogether([block]), Spacer(1, 6)]
+        ))
+
+    story = []
+    if cards:
+        # Keep the heading and first explanation together.
+        story.append(KeepTogether([heading, introduction, Spacer(1, 6), cards[0]]))
+        for block in cards[1:]:
+            story.extend([Spacer(1, 6), KeepTogether([block])])
+    else:
+        story.extend([heading, introduction])
     return story + [PageBreak()]
 
 
 def render(report_payload: dict[str, Any], output_path: str | Path) -> Path:
-    """Render combined Hybrid + Health Picture design with balanced context."""
+    """Render combined Hybrid + Health Picture design with expanded, grounded explanations."""
     view = build_report_view(report_payload)
     styles = kit.make_styles(ACCENT)
     story: list = [NextPageTemplate("body")]
@@ -118,8 +98,8 @@ def render(report_payload: dict[str, Any], output_path: str | Path) -> Path:
     for panel in view["panels"]:
         story += clinic._panel_section(panel, styles)
 
-    # Use the Health Picture explanation-card layout with same-profile context.
-    story += _explained_with_context(view, styles)
+    # Use Health Picture explanation cards without repetitive same-profile lists.
+    story += _explained_cards(view, styles)
 
     # Preserve the full source-data table, references, warnings and draft notes.
     story += health_picture._clinical_data(view, styles)
