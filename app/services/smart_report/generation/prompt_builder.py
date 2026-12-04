@@ -301,13 +301,13 @@ def build_explanation_prompt(
         fact("original_test_name", ""),
     )).lower()
     test_specific_guidance = ""
-    if "mean platelet volume" in test_name or re.search(r"\\bmpv\\b", test_name):
+    if "mean platelet volume" in test_name or re.search(r"\bmpv\b", test_name):
         test_specific_guidance = (
             "- MPV INTERPRETATION SAFEGUARD: MPV describes average platelet size; "
             "do not say MPV alone diagnoses a bleeding disorder, bone-marrow disease, "
             "or platelet dysfunction. State that it is interpreted with platelet count "
             "and the wider clinical picture only if the supplied sources support that context. "
-            "Do not infer platelet activity or cause from MPV alone.\\n"
+            "Do not infer platelet activity or cause from MPV alone.\n"
         )
     elif "absolute" in test_name and any(
         name in test_name for name in ("neutrophil", "lymphocyte", "monocyte", "eosinophil", "basophil")
@@ -315,7 +315,7 @@ def build_explanation_prompt(
         test_specific_guidance = (
             "- ABSOLUTE DIFFERENTIAL COUNT: Explain this as the number of the named "
             "white-cell type per volume of blood. Do not describe it as a percentage. "
-            "Keep any interpretation specific to that cell type and absolute count.\\n"
+            "Keep any interpretation specific to that cell type and absolute count.\n"
         )
     elif "%" in test_name or "percent" in test_name or "percentage" in test_name:
         test_specific_guidance = (
