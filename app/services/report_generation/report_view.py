@@ -181,19 +181,33 @@ _LEGACY_SECTION_LABELS = {
 }
 
 
+
 def _sections_view(raw: Any) -> dict[str, Any] | None:
-    """FR-EXP-01 sections with empty parts removed; None when nothing is left."""
+    """Normalize structured explanation sections, preserving all supported fields."""
     if not isinstance(raw, dict):
         return None
+
     sections: dict[str, Any] = {}
+
     for key in SECTION_KEYS:
         value = raw.get(key)
+
         if key in _LIST_SECTION_KEYS:
             items = value if isinstance(value, list) else [value]
-            sections[key] = [str(item).strip() for item in items if isinstance(item, str) and item.strip()]
+            sections[key] = [
+                str(item).strip()
+                for item in items
+                if isinstance(item, str) and item.strip()
+            ]
         else:
-            sections[key] = value.strip() if isinstance(value, str) and value.strip() else None
+            sections[key] = (
+                value.strip()
+                if isinstance(value, str) and value.strip()
+                else None
+            )
+
     return sections if any(sections.values()) else None
+
 
 
 def _joined_sections(sections: dict[str, Any]) -> str:
@@ -213,12 +227,18 @@ def _unexplained(state: ExplanationState) -> dict[str, Any]:
     return {"state": state.value, "text": None, "one_liner": None, "sections": None, "sources": []}
 
 
+
 def explanation_view(record: dict[str, Any] | None, requested: bool) -> dict[str, Any]:
-    """Normalise one explanation record; only a cited explanation is EXPLAINED."""
+    """Normalize one explanation record without losing supported sections."""
     if not isinstance(record, dict):
-        return _unexplained(ExplanationState.EXPLANATION_UNAVAILABLE if requested else ExplanationState.NOT_REQUESTED)
+        return _unexplained(
+            ExplanationState.EXPLANATION_UNAVAILABLE
+            if requested
+            else ExplanationState.NOT_REQUESTED
+        )
 
     raw_state = _first(record.get("explanation_status"))
+
     if raw_state is not None:
         try:
             state = ExplanationState(str(raw_state).upper())
@@ -235,22 +255,43 @@ def explanation_view(record: dict[str, Any] | None, requested: bool) -> dict[str
         for index, source in enumerate(record.get("sources") or [], 1)
         if isinstance(source, dict)
     ]
-    sections = _sections_view(record.get("sections"))
-    text = _first(record.get("explanation")) or (_joined_sections(sections) if sections else None)
-    # BR-SR-07: no explanation is shown without retrieved, cited knowledge.
+
+    # Support both formats:
+    # 1. Nested: {"sections": {"what_it_is": "..."}}
+    # 2. Flat:   {"what_it_is": "...", "how_it_may_affect_you": "..."}
+    raw_sections = record.get("sections")
+
+    if not isinstance(raw_sections, dict):
+        raw_sections = record
+
+    sections = _sections_view(raw_sections)
+
+    text = (
+        _first(record.get("explanation"))
+        or (_joined_sections(sections) if sections else None)
+    )
+
+    # Only show explanations with retrieved, cited knowledge.
     if state is ExplanationState.EXPLAINED and (not sources or not text):
         state = ExplanationState.EXPLANATION_UNAVAILABLE
 
     if state is not ExplanationState.EXPLAINED:
         return _unexplained(state)
+
     one_liner = record.get("one_liner")
+
     return {
         "state": state.value,
         "text": text,
-        "one_liner": one_liner.strip() if isinstance(one_liner, str) and one_liner.strip() else None,
+        "one_liner": (
+            one_liner.strip()
+            if isinstance(one_liner, str) and one_liner.strip()
+            else None
+        ),
         "sections": sections,
         "sources": sources,
     }
+
 
 
 def panel_intro_view(record: Any) -> dict[str, Any] | None:

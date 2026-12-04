@@ -365,3 +365,31 @@ def test_explanation_prompt_selects_direction_specific_information(comparison, e
     assert "Do not copy explanations or causes from another test" in prompt
     if comparison == "NORMAL":
         assert '"may_indicate": []' in prompt
+
+
+def test_explanation_view_preserves_flat_body_effect_section():
+    from app.services.report_generation.report_view import explanation_view
+
+    record = {
+        "explanation_status": "EXPLAINED",
+        "one_liner": "MCHC measures haemoglobin concentration [1].",
+        "what_it_is": "MCHC measures haemoglobin concentration [1].",
+        "your_result": "Your result is below the laboratory range [1].",
+        "why_it_matters": "It helps assess red blood cell haemoglobin [1].",
+        "how_it_may_affect_you": (
+            "A lower haemoglobin concentration may affect oxygen delivery [1]."
+        ),
+        "sources": [
+            {
+                "title": "Red Blood Cell Indices",
+                "url": "https://example.com/source",
+            }
+        ],
+    }
+
+    result = explanation_view(record, requested=True)
+
+    assert result["state"] == "EXPLAINED"
+    assert result["sections"]["how_it_may_affect_you"] == (
+        "A lower haemoglobin concentration may affect oxygen delivery [1]."
+    )

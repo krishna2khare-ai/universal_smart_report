@@ -215,6 +215,7 @@ def _sources_block(chunks: list[Mapping[str, Any]]) -> str:
     )
 
 
+
 def _result_guidance(comparison: str) -> dict[str, str]:
     """Field-specific generation guidance for the validated lab comparison."""
     if comparison in {"LOW", "HIGH"}:
@@ -224,38 +225,60 @@ def _result_guidance(comparison: str) -> dict[str, str]:
                 f"Explain what this {direction} comparison means for this test in 2-3 short sentences. "
                 "Do not repeat numbers or diagnose."
             ),
-            "why_reassuring": "Leave empty because this result is outside the laboratory interval.",
+            "why_reassuring": (
+                "Leave empty because this result is outside the laboratory interval."
+            ),
             "how_it_may_affect_you": (
                 "Explain possible effects on the body function measured by this test in 1-3 short sentences, "
                 "only when supplied sources explicitly support them. Otherwise leave empty."
             ),
             "may_indicate": (
-                f"Include up to 6 concise possible causes or associations for a {direction} result only. "
-                "Keep every item specific to this direction and supported by the supplied sources."
+                f"Include up to 6 concise items describing possible causes or associations "
+                f"for a {direction} result only. Keep every item specific to this direction "
+                "and supported by the supplied sources."
             ),
-            "if_abnormal": "Leave empty because this result is already outside the laboratory interval.",
+            "if_abnormal": (
+                "Leave empty because this result is already outside the laboratory interval."
+            ),
         }
+
     if comparison == "NORMAL":
         return {
-            "your_result": "Leave empty. The report prints the exact value and laboratory comparison.",
-            "why_reassuring": (
-                "Explain what being within the laboratory interval is reassuring about for this specific "
-                "measurement. Do not imply that it rules out disease."
+            "your_result": (
+                "Leave empty. The report prints the exact value and laboratory comparison."
             ),
-            "how_it_may_affect_you": "Leave empty; do not describe abnormal effects as if they apply to the reader.",
-            "may_indicate": "Leave empty for a result within the laboratory interval.",
+            "why_reassuring": (
+                "Explain what being within the laboratory interval is reassuring about for this "
+                "specific measurement. Do not imply that it rules out disease."
+            ),
+            "how_it_may_affect_you": (
+                "Leave empty; do not describe abnormal effects as if they apply to the reader."
+            ),
+            "may_indicate": (
+                "Leave empty for a result within the laboratory interval."
+            ),
             "if_abnormal": (
-                "Describe possible LOW and HIGH findings separately. Include only directions supported by "
-                "the supplied sources. Begin every list item with LOW: or HIGH:."
+                "Describe possible LOW and HIGH findings separately. Include only directions "
+                "supported by the supplied sources. Begin every list item with LOW: or HIGH:."
             ),
         }
+
     return {
-        "your_result": "Leave empty; the report prints the supplied value and expected description.",
-        "why_reassuring": "Leave empty unless the source explicitly explains the supplied qualitative result as expected.",
-        "how_it_may_affect_you": "Leave empty because this result has not been classified high or low.",
+        "your_result": (
+            "Leave empty; the report prints the supplied value and expected description."
+        ),
+        "why_reassuring": (
+            "Leave empty unless the source explicitly explains the supplied qualitative result as expected."
+        ),
+        "how_it_may_affect_you": (
+            "Leave empty because this result has not been classified high or low."
+        ),
         "may_indicate": "Leave empty.",
-        "if_abnormal": "Leave empty because the result was not compared with a numeric interval.",
+        "if_abnormal": (
+            "Leave empty because the result was not compared with a numeric interval."
+        ),
     }
+
 
 
 def build_explanation_prompt(
@@ -298,7 +321,12 @@ Reply with this valid JSON object. Every sentence and list item ends with a cita
   "talk_to_doctor": ""
 }}
 
+
 FIELD-SPECIFIC GUIDANCE
+- Every explanation must be specific to the named test and supported by its supplied sources.
+- Do not copy explanations or causes from another test, even when tests appear in the same panel.
+- Do not use medical knowledge outside the supplied sources.
+- Use the retrieved source sections to answer the test-specific questions, not generic questions or generic explanations.
 - one_liner: one sentence, 20 words or fewer, describing what the test checks.
 - what_it_is: 2-3 short sentences explaining what is measured and what it does in the body.
 - why_it_matters: 2-3 short sentences explaining why the test is used and what it helps assess.
@@ -309,6 +337,7 @@ FIELD-SPECIFIC GUIDANCE
 - if_abnormal: {guidance["if_abnormal"]}
 - talk_to_doctor: at most one specific, source-supported limitation or follow-up consideration. Otherwise leave empty.
 """.strip()
+
 
 
 def build_panel_intro_prompt(panel: str, retrieved_chunks: list[Mapping[str, Any]]) -> str:
