@@ -321,7 +321,7 @@ def build_explanation_prompt(
         test_specific_guidance = (
             "- DIFFERENTIAL PERCENTAGE: Explain this as the proportion of the named "
             "white-cell type among white blood cells. Do not describe it as an absolute "
-            "cell count. Keep interpretation specific to that cell type and percentage.\\n"
+            "cell count. Keep interpretation specific to that cell type and percentage.\n"
         )
     count = len(retrieved_chunks)
     return f"""TEST
